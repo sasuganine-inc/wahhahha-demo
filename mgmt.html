@@ -520,6 +520,164 @@ select.warnsel{border-color:var(--warn);background-color:var(--warn-bg)}
 .kvd[open] summary{margin-bottom:6px}
 .gauge .base em,.gauge .ax{font-size:11px}
 .paper .summary ul.sub{margin:4px 0 2px;padding-left:18px;list-style:disc;display:block} .paper .summary ul.sub li{margin:2px 0}
+
+
+/* ============================================================
+ * 12/25定例アップデート（B-1 人件費内訳＆日次更新 / B-2 売上予測 / B-3 日報チェック / B-4 iPad・スマホ対応）
+ * ============================================================ */
+.tleft{display:flex;align-items:center;gap:10px;min-width:0}
+.mob-menu-btn{display:none;flex-shrink:0}
+.nav-backdrop{display:none;position:fixed;inset:0;background:rgba(16,24,40,.42);z-index:49}
+.qnav{display:none}
+
+/* 日次更新バッジ */
+.daily-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--good-bg);color:var(--good-ink);border:1px solid #b7e1c6;white-space:nowrap}
+.daily-pill i{width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block}
+.daily-pill.sm{font-size:11.5px;padding:3px 9px}
+
+/* KPIカード内の人件費ミニ内訳 */
+.kpi-lb{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.kpi-lb span{white-space:nowrap}
+
+/* B-1: 人件費内訳カード */
+.lb-card{margin-bottom:18px}
+.lb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lb-head h2{margin:0;font-size:15px}
+.lb-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lb-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-3);margin-bottom:12px;border:1px solid var(--border)}
+.lb-bar .seg-w{background:#4a55c9}
+.lb-bar .seg-c{background:#d08a3a}
+.lb-bar .seg-f{background:#a65fb8}
+.lb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lb-item{background:var(--surface-2,#f8f9fb);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.lb-item.tot{background:#f3f4fc;border-color:#d4d8f5}
+.lb-k{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);margin-bottom:4px}
+.lb-item b{display:block;font-size:17px;line-height:1.25;color:var(--text)}
+.lb-item small{display:block;font-size:11.5px;color:var(--text-3);margin-top:2px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.sw.w{background:#4a55c9} .sw.c{background:#d08a3a} .sw.f{background:#a65fb8}
+
+/* B-2: 売上予測画面 */
+.fc-banner{background:#f3f4fc;border-color:#cfd4f4;color:var(--text);margin-bottom:16px}
+.fc-banner .ic{color:var(--accent)}
+.fc-ctrl{margin-bottom:16px}
+.fc-ctrl-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.fc-field{display:flex;flex-direction:column;gap:4px}
+.fc-field label{font-size:11.5px;font-weight:600;color:var(--text-3)}
+.fc-field select{min-width:230px;font-weight:600}
+.fc-store-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:4px}
+.fc-pats{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.fc-pat-btn{border:1px solid var(--border-2);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--text-2);transition:all .12s}
+.fc-pat-btn small{font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+.fc-pat-btn:hover{border-color:var(--accent)}
+.fc-pat-btn.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.fc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.fc-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.fc-chip.p-wd{background:#eef0f5;color:#475467}
+.fc-chip.p-mon{background:#e8f1fb;color:#1d4ed8}
+.fc-chip.p-tue{background:#e6f4f1;color:#0f766e}
+.fc-chip.p-sat{background:#ede9fe;color:#5b21b6}
+.fc-chip.p-sun{background:#fee2e2;color:#b91c1c}
+.fc-chip.p-hol{background:#fef3c7;color:#b45309;border:1px solid #f5d08a}
+.fc-chip.p-stp{background:#fce7f3;color:#9d174d;border:1px solid #f5b8d5}
+.fc-wpair{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fc-w{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;font-size:11.5px;white-space:nowrap;border:1px solid var(--border)}
+.fc-w em{font-style:normal;font-size:10px;opacity:.7;margin-right:1px}
+.fc-w.prev{background:#f8f9fb;color:var(--text-2)}
+.fc-w.w-sun,.fc-w.w-warm{background:#fff8eb;color:#9a5b0a;border-color:#f4d89e}
+.fc-w.w-cld{background:#f3f4f6;color:#4b5563}
+.fc-w.w-rain{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.fc-w.w-cold{background:#ecfeff;color:#155e75;border-color:#a5f3fc}
+.fc-adj-wrap{display:inline-flex;align-items:center;gap:4px}
+.fc-adj-in{width:96px;padding:4px 7px;font-size:13px;border:1px solid var(--border-2);border-radius:7px;text-align:right;background:var(--surface)}
+.fc-qbtn{padding:3px 6px !important;font-size:11px !important;min-width:30px}
+.fc-memo-in{width:130px;padding:4px 8px;font-size:12px}
+tr.fc-edited td{background:#f7f8ff}
+
+/* B-3: 日報提出チェック */
+.anom-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px}
+.dr-chk-box{margin-bottom:16px;padding:12px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface-2,#fafbfc)}
+.dr-chk-t{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text)}
+.dr-b{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.dr-b.s0{background:var(--good-bg);color:var(--good-ink)}
+.dr-b.s1{background:var(--warn-bg);color:var(--warn-ink)}
+.dr-b.s2{background:var(--bad-bg);color:var(--bad-ink)}
+
+/* B-4: iPad横（1024px）・iPad縦（768px）・スマホ（390px）最適化 */
+@media (max-width:1120px){
+  .side{width:204px}
+  .lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+@media (max-width:900px){
+  .app{display:block}
+  .side{position:fixed;top:0;left:0;bottom:0;width:264px;z-index:50;transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 12px 32px rgba(16,24,40,.22)}
+  body.nav-open .side{transform:translateX(0)}
+  body.nav-open .nav-backdrop{display:block}
+  .mob-menu-btn{display:inline-flex;width:42px;height:42px}
+  .topbar{padding:12px 14px;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20}
+  .topbar h1{font-size:18px}
+  .tright{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .qnav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--border);-webkit-overflow-scrolling:touch}
+  .qnav button{border:1px solid var(--border);background:var(--surface-2,#f8f9fb);color:var(--text-2);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;min-height:38px}
+  .qnav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .content{padding:14px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid2,.anom-grid{grid-template-columns:1fr !important;gap:16px}
+  .cuts{grid-template-columns:1fr}
+  .todo{grid-template-columns:1fr}
+  .btn,.seg button,select,input[type=date],input[type=text],input[type=number]{min-height:40px;font-size:14px}
+  .btn.sm{min-height:34px;font-size:12.5px}
+  .fc-field select{min-width:0;width:100%}
+  .fc-ctrl-row{align-items:stretch}
+  .fc-field{width:100%}
+  .fc-adj-in{width:92px;min-height:36px;font-size:14px}
+  .shead{flex-wrap:wrap;gap:10px}
+  .verdict{width:100%}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+@media (max-width:520px){
+  .topbar{padding:10px 12px}
+  .topbar h1{font-size:16px}
+  .topbar .sub{font-size:11.5px}
+  .content{padding:10px}
+  .card{padding:13px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:11px 12px}
+  .kpi-v{font-size:19px}
+  .lb-grid{grid-template-columns:1fr;gap:8px}
+  .fc-kpis{grid-template-columns:1fr;gap:8px}
+  .rstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview{flex-wrap:wrap;gap:8px}
+  .ov-n{flex-wrap:wrap;gap:10px}
+  .seg button{padding:6px 10px;font-size:13px}
+  .daily-pill,.sample-pill{font-size:11px;padding:3px 8px}
+  .store-pick select{max-width:200px}
+  .fc-adj-in{width:84px;font-size:16px}
+  .fc-memo-in{width:120px;font-size:14px}
+}
+@media print{.qnav,.mob-menu-btn,.nav-backdrop,.daily-pill{display:none !important}}
+
+/* 視覚検証によるレイアウト微調整（1024px/768px/390px はみ出しゼロ） */
+@media (max-width:1280px){
+  .topbar{height:auto;min-height:60px;padding:10px 18px;flex-wrap:wrap;gap:8px 14px}
+  .tright{flex-wrap:wrap;gap:6px 8px}
+  .overview{flex-wrap:wrap;gap:10px 16px}
+  .ov-bar{max-width:100%}
+}
+@media (max-width:1120px){
+  .side{width:196px}
+  .content{padding:16px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .kpi-m{flex-wrap:wrap;gap:4px}
+  .kpi-v{font-size:18px}
+  .kpi-m svg{display:none}
+}
 </style>
 </head>
 <body>
@@ -529,8 +687,10 @@ select.warnsel{border-color:var(--warn);background-color:var(--warn-bg)}
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="sideFoot"></div>
   </aside>
+  <div class="nav-backdrop" id="navBackdrop" data-act="closeNav"></div>
   <div class="main">
     <header class="topbar" id="topbar"></header>
+    <nav class="qnav" id="qnav" aria-label="クイックメニュー"></nav>
     <main class="content" id="view"><div class="loading"><div class="sk"></div><div class="sk"></div><div class="sk" style="height:220px"></div></div></main>
   </div>
 </div>
@@ -550,8 +710,8 @@ window.CONFIG = {
     ["客数／客数前年比", "来店客数（人数か組数かは要確認）。客数前年比＝その期間の客数 ÷ 364日前（前年同曜日）の自店の客数（正式な定義）。前年の客数がある日だけを今年・前年の両方から数え、新店や前年が休業の日は外す。表示のみで、総合判定には入れない"],
     ["客単価", "Σ売上 ÷ Σ客数（期間の合計から計算。日次の客単価の平均は使わない）。業態で水準が違うので、比べるのは前年同期間"],
     ["原価率（仕入れ）", "Σ仕入れ ÷ Σ売上。週・月が正式で、日次は参考値"],
-    ["人件費率（ジョブカン）", "Σ人件費 ÷ Σ売上。賃金のみ（法定福利費・交通費は含めない：仮置き）"],
-    ["FL比率", "（Σ仕入れ ＋ Σ人件費）÷ Σ売上。週・月が正式で、日次は参考値"],
+    ["人件費率（ジョブカン＋交通費・法定福利費）", "Σ（賃金＋交通費＋法定福利費）÷ Σ売上。日次で自動反映する想定。交通費リスト・法定福利費率（仮15%）は未受領のため仮置き値"],
+    ["FL比率", "（Σ仕入れ ＋ Σ総人件費［賃金＋交通費＋法定福利費］）÷ Σ売上。週・月が正式で、日次は参考値"],
     ["労働生産性", "Σ売上 ÷ Σ労働時間（円／時間）。判定はせず、ランキングに使う"],
     ["日報の提出率", "Σ提出 ÷ Σ必要（営業日）"],
     ["比率の出し方", "日・週・月・全店のどれも、その期間の合計を出してから割る（日次の比率の平均は使わない）"]
@@ -571,7 +731,15 @@ window.CONFIG = {
   // 前の期間（前週・前月）より何pt以上悪化したら、判定を1段階上げるか
   stepUpPt: { cost: 2, labor: 2 },
   // FL比率（%）：[注意（これを超えたら）, 悪化（これを超えたら）]
-  fl: { day: null, week: [58, 60], month: [58, 60] },
+  // 交通費・法定福利費の仮置き設定（日次反映。実リスト・率の受領後に差し替え）
+  laborBreakdown: {
+    welfareRate: 0.15,   // 法定福利費率（賃金の15.0%・仮置き）
+    commuteRate: 0.032,  // 交通費目安（賃金の約3.2%・立地別係数で日次算出・仮置き）
+    targetBump: 0.05,    // 交通費・法定福利費込みに合わせた人件費率目標の上乗せ（+5pt・仮置き）
+    updateFreq: "日次更新"
+  },
+  // FL比率（%）：交通費・法定福利費込みのため [注意, 悪化] を [62, 65] に調整（仮置き）
+  fl: { day: null, week: [62, 65], month: [62, 65] },
   // 店の総合状態の判定に入れる指標（日は 予算比・前年比・人件費率のみ）
   overall: {
     day:   ["budget", "yoy", "labor"],
@@ -673,20 +841,33 @@ function applyImports(imp){
 }
 /* ---- 累積和 ---- */
 var PS = {}, X = {}, SRC = {}, KEYS = [];
+function commuteRateOf(s){
+  var base = (C.laborBreakdown && C.laborBreakdown.commuteRate) || 0.032;
+  var st = D.stores[s]; if(!st) return base;
+  var loc = st.loc || "";
+  if(loc.indexOf("駅")>=0||loc.indexOf("繁華街")>=0||loc.indexOf("オフィス")>=0||loc.indexOf("地下")>=0) return +(base + 0.005).toFixed(4);
+  if(loc.indexOf("ロードサイド")>=0) return +(base - 0.006).toFixed(4);
+  return base;
+}
 function build(){
-  X.yS=[];X.yL=[];X.kc=[];X.kp=[];X.ks=[];X.kl=[];X.impMiss=[];
+  var lb = C.laborBreakdown || {welfareRate:0.15, commuteRate:0.032, targetBump:0.05};
+  X.yS=[];X.yL=[];X.kc=[];X.kp=[];X.ks=[];X.kl=[];X.impMiss=[];X.lWage=[];X.lCommute=[];X.lWelfare=[];X.lTotal=[];
   for(var s0=0;s0<NS;s0++){
     var a1=new Array(N),a2=new Array(N),a3=new Array(N),a4=new Array(N),a5=new Array(N),a6=new Array(N),a7=new Array(N);
+    var lw=new Array(N),lc=new Array(N),lf=new Array(N),lt=new Array(N), cr=commuteRateOf(s0);
     for(var t0=0;t0<N;t0++){
       var ly=F.ly[s0][t0], inc = ly>0;
       a1[t0]= inc? F.sales[s0][t0]:0; a2[t0]= inc? ly:0;
       var pc = t0>=364? F.cust[s0][t0-364]:0, inc2 = inc && pc>0 && F.cust[s0][t0]>0;
       a3[t0]= inc2? F.cust[s0][t0]:0; a4[t0]= inc2? pc:0; a5[t0]= inc2? F.sales[s0][t0]:0; a6[t0]= inc2? ly:0;
       a7[t0]= (F.open[s0][t0]===1 && F.imp[s0][t0]===0)?1:0;
+      var w0=F.labor[s0][t0]||0, c0=w0>0? Math.round(w0*cr):0, f0=w0>0? Math.round(w0*lb.welfareRate):0;
+      lw[t0]=w0; lc[t0]=c0; lf[t0]=f0; lt[t0]=w0+c0+f0;
     }
     X.yS.push(a1);X.yL.push(a2);X.kc.push(a3);X.kp.push(a4);X.ks.push(a5);X.kl.push(a6);X.impMiss.push(a7);
+    X.lWage.push(lw);X.lCommute.push(lc);X.lWelfare.push(lf);X.lTotal.push(lt);
   }
-  SRC = {}; FIELDS.forEach(function(k){ SRC[k]=F[k]; }); ["yS","yL","kc","kp","ks","kl","impMiss"].forEach(function(k){ SRC[k]=X[k]; });
+  SRC = {}; FIELDS.forEach(function(k){ SRC[k]=F[k]; }); ["yS","yL","kc","kp","ks","kl","impMiss","lWage","lCommute","lWelfare","lTotal"].forEach(function(k){ SRC[k]=X[k]; });
   PS = {};
   Object.keys(SRC).forEach(function(k){
     PS[k]=[]; var daily=new Array(N).fill(0);
@@ -724,8 +905,15 @@ function metr(g){
   m.unit = g.cust>0? g.sales/g.cust : null;
   m.unitYoy = (g.kp>0&&g.kc>0&&g.kl>0&&g.ks>0)? (g.ks/g.kc)/(g.kl/g.kp) : null;
   m.cost = g.sales>0? g.cost/g.sales : null;
-  m.labor = g.sales>0? g.labor/g.sales : null;
-  m.fl = g.sales>0? (g.cost+g.labor)/g.sales : null;
+  m.laborWage = g.lWage;
+  m.laborCommute = g.lCommute;
+  m.laborWelfare = g.lWelfare;
+  m.laborTotal = g.lTotal;
+  m.labor = g.sales>0? g.lTotal/g.sales : null;
+  m.laborWageRate = g.sales>0? g.lWage/g.sales : null;
+  m.laborCommuteRate = g.sales>0? g.lCommute/g.sales : null;
+  m.laborWelfareRate = g.sales>0? g.lWelfare/g.sales : null;
+  m.fl = g.sales>0? (g.cost+g.lTotal)/g.sales : null;
   m.prod = g.hours>0? g.sales/g.hours : null;
   m.hours = g.hours;
   m.req = g.req; m.sub = g.sub; m.late = g.late; m.missing = g.req-g.sub;
@@ -795,8 +983,10 @@ function judge(m0, mp0, mode, tCost, tLabor){
 function compute(s, P){
   var m=metr(agg(s,[[P.a,P.b]])), mp=P.prev? metr(agg(s,P.prev)) : null;
   var st=D.stores[s];
-  var j=judge(m,mp,P.mode,st.costT,st.laborT);
-  return {s:s, m:m, mp:mp, j:j, st:j.all, line:j.line, tCost:st.costT, tLabor:st.laborT};
+  var bump=(C.laborBreakdown && C.laborBreakdown.targetBump) || 0;
+  var tLabor=Math.round((st.laborT + bump)*100)/100;
+  var j=judge(m,mp,P.mode,st.costT,tLabor);
+  return {s:s, m:m, mp:mp, j:j, st:j.all, line:j.line, tCost:st.costT, tLabor:tLabor};
 }
 function companyOf(rows, P){
   var m=metr(agg(-1,[[P.a,P.b]])), mp=P.prev? metr(agg(-1,P.prev)):null;
@@ -890,7 +1080,7 @@ window.Core = { D:D, C:C, N:N, NS:NS, LAST:LAST, TODAY:TODAY, WD:WD, idxOf:idxOf
   monthStart:monthStart, monthEnd:monthEnd, weekStart:weekStart, addMonths:addMonths, ymLabel:ymLabel, ymKey:ymKey,
   agg:agg, metr:metr, period:period, compute:compute, all:all, companyOf:companyOf, METRICS:METRICS, fmtM:fmtM, rankOf:rankOf,
   seriesPeriods:seriesPeriods, rebuild:function(imp){ var n=applyImports(imp); build(); return n; }, applySettings:applySettings, applyNames:applyNames, DEFAULT_CFG:DEFAULT_CFG, EXTRA:EXTRA, SIDX:SIDX, N:N, periodLabel:periodLabel, num:num, yen:yen, yenM:yenM, pct:pct, pt:pt, f1:f1,
-  AN:AN, anomOpen:anomOpen, menuAgg:menuAgg, abc:abc, MENU:MENU, HBW:HBW, STW:STW, MENU_LAST_WEEK:MENU_LAST_WEEK, MENU_FIRST_WEEK:MENU_FIRST_WEEK, judge:judge, lowLv:lowLv, highPtLv:highPtLv, U:U };
+  AN:AN, anomOpen:anomOpen, menuAgg:menuAgg, abc:abc, MENU:MENU, HBW:HBW, STW:STW, MENU_LAST_WEEK:MENU_LAST_WEEK, MENU_FIRST_WEEK:MENU_FIRST_WEEK, judge:judge, lowLv:lowLv, highPtLv:highPtLv, U:U, commuteRateOf:commuteRateOf, X:X };
 })();
 </script>
 <script>/* ===== グラフ（外部ライブラリなし・SVG）v3 ===== */
@@ -1084,7 +1274,7 @@ var store={
   get:function(k,def){ try{ var v=storageOK? localStorage.getItem(k):mem[k]; return v==null?def:JSON.parse(v); }catch(e){ return def; } },
   set:function(k,v){ var s=JSON.stringify(v); try{ if(storageOK) localStorage.setItem(k,s); else mem[k]=s; }catch(e){ mem[k]=s; } }
 };
-var KEY_ISS="wh_mgmt_issues_v2", KEY_AST="wh_mgmt_anomstatus_v2", KEY_CMT="wh_mgmt_report_v2";
+var KEY_ISS="wh_mgmt_issues_v2", KEY_AST="wh_mgmt_anomstatus_v2", KEY_CMT="wh_mgmt_report_v2", KEY_DRCHK="wh_mgmt_drcheck_v1";
 
 /* ---------- 状態 ---------- */
 var firstMon=(function(){ var i=0; while(K.wdOf(i)!==1) i++; return i; })();
@@ -1095,7 +1285,7 @@ var state={
   store:4, storeTab:"trend", menuWeek:K.MENU_LAST_WEEK, menuSpan:1, menuSort:"sales", yieldCut:D.menus.findIndex(function(m){return m.id==="K01";}),
   anomRange:90, anomOpen:false,
   issueView:"board", issueF:{store:"",status:"open",owner:"",q:""},
-  repWeek:lastCompleteWeek, issues:null, anomStat:store.get(KEY_AST,{})
+  repWeek:lastCompleteWeek, issues:null, anomStat:store.get(KEY_AST,{}), drCheck:store.get(KEY_DRCHK,{}), navOpen:false
 };
 state.issues=store.get(KEY_ISS,null);
 if(!state.issues){ state.issues=D.issues.slice(); store.set(KEY_ISS,state.issues); }
@@ -1117,7 +1307,7 @@ var ICON={
   inbox:'<path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>', board:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
   list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',
   recon:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M13 8.5 17 5l3 2"/>', data:'<path d="M12 15V3m-5 5 5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>', settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
-  download:'<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 19h16"/>', upload:'<path d="M12 15V3m-5 5 5-5 5 5"/><path d="M4 19h16"/>', reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+  download:'<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 19h16"/>', upload:'<path d="M12 15V3m-5 5 5-5 5 5"/><path d="M4 19h16"/>', reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', forecast:'<path d="M3 19h18"/><path d="M5 15l4-5 4 3 6-7"/><circle cx="19" cy="6" r="1.5"/>', menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'
 };
 function ic(n,cls){ return '<svg class="'+(cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>'; }
 
@@ -1191,12 +1381,12 @@ function kpiCards(r,P,s){
     {n:"客数",v:K.num(m.cust),u:"人",d:delta(m.cust,mp&&mp.cust,"pct",true,pn),sub:"前年比 "+K.pct(m.custYoy),l:0,sp:sp("cust",null,true),tip:defOf("客数")},
     {n:"客単価",v:K.yen(m.unit),d:delta(m.unit,mp&&mp.unit,"pct",true,pn),sub:"前年比 "+K.pct(m.unitYoy),l:0,sp:sp("unit"),tip:defOf("客単価")},
     {n:"原価率"+(th?"（参考）":""),v:K.pct(m.cost),d:delta(m.cost,mp&&mp.cost,"pt",false,pn),sub:"目標 "+tgtC+"%",l:lv("cost"),sp:sp("cost"),ref:r.tCost,tip:defOf("原価率")},
-    {n:"人件費率",v:K.pct(m.labor),d:delta(m.labor,mp&&mp.labor,"pt",false,pn),sub:"目標 "+tgtL+"%",l:lv("labor"),sp:sp("labor"),ref:r.tLabor,tip:defOf("人件費率")},
-    {n:"FL比率"+(th?"（参考）":""),v:K.pct(m.fl),d:delta(m.fl,mp&&mp.fl,"pt",false,pn),sub:"基準 60%以下",l:lv("fl"),sp:sp("fl"),ref:0.6,tip:defOf("FL比率")}
+    {n:"人件費率（込）",v:K.pct(m.labor),d:delta(m.labor,mp&&mp.labor,"pt",false,pn),sub:"目標 "+tgtL+"%（賃金"+K.pct(m.laborWageRate)+"+交通/福利）",l:lv("labor"),sp:sp("labor"),ref:r.tLabor,tip:defOf("人件費率"),extra:'<div class="kpi-lb"><span>賃金 '+K.yenM(m.laborWage)+'</span><span>交通(仮) '+K.yenM(m.laborCommute)+'</span><span>福利(仮) '+K.yenM(m.laborWelfare)+'</span></div>'},
+    {n:"FL比率"+(th?"（参考）":""),v:K.pct(m.fl),d:delta(m.fl,mp&&mp.fl,"pt",false,pn),sub:"基準 "+(C.fl.week?C.fl.week[1]:65)+"%以下",l:lv("fl"),sp:sp("fl"),ref:(C.fl.week?C.fl.week[1]/100:0.65),tip:defOf("FL比率")}
   ];
   var h='<div class="kpis">'+items.map(function(x){
     var col= x.l===2?COL.bad: x.l===1?COL.warn: COL.main;
-    return '<div class="kpi s'+x.l+'"><div class="kpi-h">'+esc(x.n)+(x.tip?q(x.tip):'')+(x.l?chip(x.l):'')+'</div><div class="kpi-m"><div class="kpi-v">'+x.v+(x.u?'<small>'+x.u+'</small>':'')+'</div>'+Chart.spark(x.sp,{color:col,ref:x.ref,w:84,h:30})+'</div><div class="kpi-d">'+x.d+'<span class="sub" data-tip="'+esc(x.sub)+'">'+esc(x.sub)+'</span></div></div>';
+    return '<div class="kpi s'+x.l+'"><div class="kpi-h">'+esc(x.n)+(x.tip?q(x.tip):'')+(x.l?chip(x.l):'')+'</div><div class="kpi-m"><div class="kpi-v">'+x.v+(x.u?'<small>'+x.u+'</small>':'')+'</div>'+Chart.spark(x.sp,{color:col,ref:x.ref,w:84,h:30})+'</div><div class="kpi-d">'+x.d+'<span class="sub" data-tip="'+esc(x.sub)+'">'+esc(x.sub)+'</span></div>'+(x.extra||"")+'</div>';
   }).join("")+'</div>';
   if(m.provisional>0) h+='<p class="xs" style="margin:-8px 0 16px">※ POSデータが未取込で、日報の値で暫定にしている日が '+m.provisional+' 店日あります。</p>';
   return h;
@@ -1219,6 +1409,56 @@ function reasonItems(r,P){
 }
 function reasonList(r,P){ return '<ul class="reasons">'+reasonItems(r,P).map(function(x){ return '<li><i class="lv s'+x.l+'"></i><span>'+esc(x.lab)+'<span class="tg">'+esc(x.tg)+'</span></span><b>'+esc(x.v)+'</b></li>'; }).join("")+'</ul>'; }
 
+/* ---------- B-1: 人件費内訳カード（賃金＋交通費＋法定福利費・日次反映） ---------- */
+function laborBreakdownCard(m, title){
+  var tot = m.laborTotal || 0;
+  var pW = tot > 0 ? (m.laborWage / tot * 100) : 0;
+  var pC = tot > 0 ? (m.laborCommute / tot * 100) : 0;
+  var pF = tot > 0 ? (m.laborWelfare / tot * 100) : 0;
+  var wr = Math.round(((C.laborBreakdown && C.laborBreakdown.welfareRate) || 0.15) * 100);
+  return '<div class="card lb-card">' +
+    '<div class="lb-head">' +
+      '<div><h2>' + esc(title) + '</h2><div class="xs">人件費＝賃金（ジョブカン）＋交通費（仮置き）＋法定福利費（仮置き ' + wr + '%）を日次で自動反映する想定</div></div>' +
+      '<div class="lb-badges"><span class="daily-pill sm"><i></i>最終更新：' + K.md(TODAY) + ' 日次更新</span><span class="tag amber">交通費・法定福利費は仮置き値</span></div>' +
+    '</div>' +
+    '<div class="lb-bar" aria-label="人件費の構成比">' +
+      '<span class="seg-w" style="width:' + pW.toFixed(1) + '%" data-tip="賃金：' + K.yen(m.laborWage) + '（構成比 ' + K.f1(pW) + '%）"></span>' +
+      '<span class="seg-c" style="width:' + pC.toFixed(1) + '%" data-tip="交通費（仮置き）：' + K.yen(m.laborCommute) + '（構成比 ' + K.f1(pC) + '%）"></span>' +
+      '<span class="seg-f" style="width:' + pF.toFixed(1) + '%" data-tip="法定福利費（仮置き）：' + K.yen(m.laborWelfare) + '（構成比 ' + K.f1(pF) + '%）"></span>' +
+    '</div>' +
+    '<div class="lb-grid">' +
+      '<div class="lb-item tot"><span class="lb-k">総人件費（合算）</span><b class="tnum">' + K.yen(tot) + '</b><small>売上比 ' + K.pct(m.labor) + '</small></div>' +
+      '<div class="lb-item"><span class="lb-k"><i class="sw w"></i>賃金（ジョブカン）</span><b class="tnum">' + K.yen(m.laborWage) + '</b><small>売上比 ' + K.pct(m.laborWageRate) + '・構成 ' + K.f1(pW) + '%</small></div>' +
+      '<div class="lb-item"><span class="lb-k"><i class="sw c"></i>交通費（仮置き）</span><b class="tnum">' + K.yen(m.laborCommute) + '</b><small>売上比 ' + K.pct(m.laborCommuteRate) + '・構成 ' + K.f1(pC) + '%</small></div>' +
+      '<div class="lb-item"><span class="lb-k"><i class="sw f"></i>法定福利費（仮置き ' + wr + '%）</span><b class="tnum">' + K.yen(m.laborWelfare) + '</b><small>売上比 ' + K.pct(m.laborWelfareRate) + '・構成 ' + K.f1(pF) + '%</small></div>' +
+    '</div>' +
+  '</div>';
+}
+
+/* ---------- B-3: 日報の提出チェックステータス（提出／写真／記載欄） ---------- */
+function drCheckOf(s, t){
+  var rq = D.f.req[s][t], sb = D.f.sub[s][t], lt = D.f.late[s][t], ac = D.f.ac[s][t];
+  if(!rq) return {req:false, sub:"休業", subLv:0, photo:"—", photoLv:0, note:"—", noteLv:0};
+  var key = s + "|" + t, ov = state.drCheck[key];
+  var sub = !sb ? "未提出" : (lt ? "遅れ提出" : "提出済");
+  var subLv = !sb ? 2 : (lt ? 1 : 0);
+  var photo, photoLv, note, noteLv;
+  if(!sb){
+    photo = "未添付"; photoLv = 2;
+    note = "未記入"; noteLv = 2;
+  } else {
+    var h = (s * 31 + t * 17) % 11;
+    var photoMiss = (lt && h % 3 === 0) || (ac > 0 && h === 2);
+    photo = photoMiss ? "未添付" : "写真済";
+    photoLv = photoMiss ? 2 : 0;
+    var noteWait = ac > 0 || lt || h === 5;
+    note = (ov === "ok") ? "確認済" : (noteWait ? "確認待ち" : "確認済");
+    noteLv = (note === "確認済") ? 0 : 1;
+  }
+  return {req:true, sub:sub, subLv:subLv, photo:photo, photoLv:photoLv, note:note, noteLv:noteLv, key:key};
+}
+function drBadge(lv, txt){ return '<span class="dr-b s' + lv + '">' + esc(txt) + '</span>'; }
+
 /* ---------- 全店のまとめ ---------- */
 function sortedRows(rows,key){
   var M=K.METRICS[key];
@@ -1239,7 +1479,7 @@ function cell(r,k){
     case "cust": return '<td>'+K.num(m.cust)+(m.custYoy!=null?'<span class="d">前年比 '+K.pct(m.custYoy)+'</span>':'')+'</td>';
     case "unit": return '<td>'+K.yen(m.unit)+(m.unitYoy!=null?'<span class="d">前年比 '+K.pct(m.unitYoy)+'</span>':'')+'</td>';
     case "cost": return '<td'+lvCls(r,"cost")+'>'+K.pct(m.cost)+'<span class="d">目標 '+Math.round(r.tCost*100)+'%</span></td>';
-    case "labor": return '<td'+lvCls(r,"labor")+'>'+K.pct(m.labor)+'<span class="d">目標 '+Math.round(r.tLabor*100)+'%</span></td>';
+    case "labor": return '<td'+lvCls(r,"labor")+' data-tip="賃金 '+K.yen(m.laborWage)+'＋交通費(仮) '+K.yen(m.laborCommute)+'＋法定福利費(仮) '+K.yen(m.laborWelfare)+'">'+K.pct(m.labor)+'<span class="d">目標 '+Math.round(r.tLabor*100)+'%（込）</span></td>';
     case "fl": return '<td'+lvCls(r,"fl")+'>'+K.pct(m.fl)+'</td>';
   }
 }
@@ -1253,6 +1493,7 @@ function viewSummary(){
      '<div class="ov-n"><div class="s2"><i style="background:var(--bad)"></i>悪化<b>'+cnt[2]+'</b>店</div><div class="s1"><i style="background:#d9a441"></i>注意<b>'+cnt[1]+'</b>店</div><div class="s0"><i style="background:#9fd0b2"></i>正常<b>'+cnt[0]+'</b>店</div></div>'+
      '<div class="ov-bar" aria-hidden="true">'+order.map(function(r){return '<span class="s'+r.st+'" data-act="goStore" data-v="'+r.s+'" data-tip="'+esc(sname(r.s)+"："+LV[r.st])+'"></span>';}).join("")+'</div></div>';
   h+=kpiCards(tot,P,-1);
+  h+=laborBreakdownCard(tot.m, "全店 人件費の内訳（賃金＋交通費＋法定福利費）");
   // 悪化・注意の店
   var bad=rows.filter(function(r){return r.st>0;}).sort(function(a,b){return b.st-a.st || b.m.sales-a.m.sales;});
   h+='<div class="card"><div class="card-h"><h2>まず確認したい店</h2><span class="desc">悪化 '+cnt[2]+'店・注意 '+cnt[1]+'店。悪化から順に、理由と数字を出しています。カードを押すと店の詳細が開きます。</span></div>';
@@ -1324,15 +1565,16 @@ function trendHtml(s,key,height){
 }
 function auxHtml(rows,P){
   var a1=C.aux.missing, a2=C.aux.overdueAnom, wk=P.mode!=="day";
-  var h='<div class="tab-tools"><span class="xs">店の総合状態には入れていない補助の数字です。「未解決」は期間に関係なく、今の時点の件数です。</span></div><div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">店</th><th>労働生産性'+q(defOf("労働生産性"))+'</th><th>労働時間</th><th>日報 必要</th><th>提出</th><th>未提出</th><th>遅れ</th><th>提出率</th><th>期間内の異常</th><th>未解決</th><th>うち'+C.daily.overdueDays+'日超</th></tr></thead><tbody>';
+  var h='<div class="tab-tools"><span class="xs">店の総合状態には入れていない補助の数字です。「未解決」は期間に関係なく、今の時点の件数です。</span></div><div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">店</th><th>労働生産性'+q(defOf("労働生産性"))+'</th><th>労働時間</th><th>直近の提出チェック（'+K.md(LAST)+'）</th><th>日報 必要</th><th>提出</th><th>未提出</th><th>遅れ</th><th>提出率</th><th>期間内の異常</th><th>未解決</th><th>うち'+C.daily.overdueDays+'日超</th></tr></thead><tbody>';
   rows.slice().sort(function(a,b){ return (b.m.missing-a.m.missing) || (b.m.anomCount-a.m.anomCount); }).forEach(function(r){
     var m=r.m, mis=m.missing, un=K.AN.filter(function(a){return a.s===r.s&&effOpen(a);}), od=un.filter(effOverdue).length;
     var lm=wk? (mis>=a1[1]?2: mis>=a1[0]?1:0):0, lo=wk? (od>=a2[1]?2: od>=a2[0]?1:0):0;
-    h+='<tr><td class="l">'+storeLink(r.s)+'</td><td>'+(m.prod!=null?K.yen(m.prod)+"/時":"—")+'</td><td>'+K.num(m.hours)+'h</td><td>'+m.req+'</td><td>'+m.sub+'</td><td'+(lm?' class="c'+lm+'"':'')+'>'+mis+'</td><td>'+m.late+'</td><td>'+K.pct(m.submitRate)+'</td><td>'+m.anomCount+'</td><td>'+un.length+'</td><td'+(lo?' class="c'+lo+'"':'')+'>'+od+'</td></tr>';
+    var dc=drCheckOf(r.s,LAST); var dcHtml=dc.req?(drBadge(dc.subLv,dc.sub)+' '+drBadge(dc.photoLv,dc.photo)+' '+drBadge(dc.noteLv,dc.note)):'<span class="xs">休業</span>';
+    h+='<tr><td class="l">'+storeLink(r.s)+'</td><td>'+(m.prod!=null?K.yen(m.prod)+"/時":"—")+'</td><td>'+K.num(m.hours)+'h</td><td class="l">'+dcHtml+'</td><td>'+m.req+'</td><td>'+m.sub+'</td><td'+(lm?' class="c'+lm+'"':'')+'>'+mis+'</td><td>'+m.late+'</td><td>'+K.pct(m.submitRate)+'</td><td>'+m.anomCount+'</td><td>'+un.length+'</td><td'+(lo?' class="c'+lo+'"':'')+'>'+od+'</td></tr>';
   });
   var T=rows.reduce(function(a,r){a.req+=r.m.req;a.sub+=r.m.sub;a.late+=r.m.late;a.ac+=r.m.anomCount;return a;},{req:0,sub:0,late:0,ac:0}), tp=K.metr(K.agg(-1,[[P.a,P.b]]));
   var unAll=K.AN.filter(effOpen);
-  h+='<tr class="total"><td class="l">全店</td><td>'+K.yen(tp.prod)+'/時</td><td>'+K.num(tp.hours)+'h</td><td>'+T.req+'</td><td>'+T.sub+'</td><td>'+(T.req-T.sub)+'</td><td>'+T.late+'</td><td>'+K.pct(T.req? T.sub/T.req:null)+'</td><td>'+T.ac+'</td><td>'+unAll.length+'</td><td>'+unAll.filter(effOverdue).length+'</td></tr>';
+  h+='<tr class="total"><td class="l">全店</td><td>'+K.yen(tp.prod)+'/時</td><td>'+K.num(tp.hours)+'h</td><td class="l xs">提出・写真・記載欄</td><td>'+T.req+'</td><td>'+T.sub+'</td><td>'+(T.req-T.sub)+'</td><td>'+T.late+'</td><td>'+K.pct(T.req? T.sub/T.req:null)+'</td><td>'+T.ac+'</td><td>'+unAll.length+'</td><td>'+unAll.filter(effOverdue).length+'</td></tr>';
   return h+'</tbody></table></div><p class="xs" style="margin:10px 0 0">色の基準（週・月）：未提出 '+a1[0]+'件以上で注意・'+a1[1]+'件以上で悪化／'+C.daily.overdueDays+'日を超えた未解決 '+a2[0]+'件以上で注意・'+a2[1]+'件以上で悪化（仮置き）。</p>';
 }
 /* 異常：状態は画面で変更できる（変更はこのPCに保存） */
@@ -1353,22 +1595,37 @@ function viewStore(){
   var why=r.st? esc(r.line)+((r.j.L.budget||r.j.L.yoy)&&r.m.custYoy!=null&&r.m.unitYoy!=null?'　／　客数前年比 '+K.pct(r.m.custYoy)+'・客単価前年比 '+K.pct(r.m.unitYoy)+' → 主な原因は'+(r.m.custYoy<r.m.unitYoy?'客数の減り':'客単価の低下'):'') : 'この期間は、注意・悪化の指標はありません。';
   h+='<div class="why1 s'+r.st+'">'+(r.st?'<b>'+(r.st===2?"悪化":"注意")+'の理由</b>':'')+'<span>'+why+'</span></div></div>';
   h+=kpiCards(r,P,s);
+  h+=laborBreakdownCard(r.m, st.name + " の人件費内訳（日次反映）");
   var anAll=K.AN.filter(function(a){return a.s===s;}), anOpen=anAll.filter(effOpen).length;
   var isOpen=state.issues.filter(function(i){return i.store===codeOf(s)&&i.status!=="完了";}).length;
   var T=[["trend","数字の推移"],["anom","日報と異常",anOpen?anOpen+"件 未解決":""],["menu","メニューと原価"],["issues","この店の課題",isOpen?isOpen+"件":""]];
   h+='<div class="card flush"><div class="tabs" role="tablist">'+T.map(function(t){return '<button class="'+(state.storeTab===t[0]?"on":"")+'" data-act="storeTab" data-v="'+t[0]+'" role="tab">'+t[1]+(t[2]?'<span class="cnt">'+t[2]+'</span>':'')+'</button>';}).join("")+'</div><div class="tab-body">';
-  if(state.storeTab==="trend") h+='<div class="grid2"><div><div class="sec-t">売上の推移</div>'+trendHtml(s,"sales",250)+'</div><div><div class="sec-t">原価率・人件費率・FL比率</div>'+ratioTrend(s)+'</div></div>';
-  else if(state.storeTab==="anom") h+='<div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px">'+anomSection(s,P)+submitSection(s)+'</div>';
+  if(state.storeTab==="trend") h+='<div class="grid2"><div><div class="sec-t">売上の推移</div>'+trendHtml(s,"sales",250)+'</div><div><div class="sec-t">原価率・人件費率・FL比率</div>'+ratioTrend(s)+'</div></div>'+dailyLaborTable(s,P);
+  else if(state.storeTab==="anom") h+='<div class="anom-grid">'+anomSection(s,P)+submitSection(s)+'</div>';
   else if(state.storeTab==="menu") h+=menuSection(s);
   else h+=storeIssues(s);
   h+='</div></div>';
   return h;
 }
+
+function dailyLaborTable(s, P){
+  var to = Math.min(P.b, LAST), from = Math.max(0, to - 6);
+  var rows = [];
+  for(var t = to; t >= from; t--){
+    var sl = D.f.sales[s][t] || 0;
+    var w = K.X.lWage[s][t] || 0, c = K.X.lCommute[s][t] || 0, f = K.X.lWelfare[s][t] || 0, tot = K.X.lTotal[s][t] || 0;
+    var rt = sl > 0 ? tot / sl : null;
+    rows.push('<tr><td class="l tnum">'+K.mdw(t)+'</td><td>'+K.yen(sl)+'</td><td>'+K.yen(w)+'</td><td>'+K.yen(c)+'</td><td>'+K.yen(f)+'</td><td><b>'+K.yen(tot)+'</b></td><td>'+K.pct(rt)+'</td></tr>');
+  }
+  return '<div style="margin-top:20px"><div class="sec-t">日次の人件費内訳（直近7日・日次更新）<span class="tag amber">交通費・法定福利費は仮置き</span></div>' +
+    '<div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">日付</th><th>売上</th><th>賃金（ジョブカン）</th><th>交通費（仮）</th><th>法定福利費（仮）</th><th>総人件費</th><th>人件費率</th></tr></thead><tbody>' +
+    rows.join("") + '</tbody></table></div></div>';
+}
 function ratioTrend(s){
   var P0=curP(), ps=K.seriesPeriods(P0.mode,P0.a), rs=ps.map(function(p){return K.compute(s,p);}), t=D.stores[s];
   return Chart.line({title:"率の推移",labels:ps.map(K.periodLabel),tipLabels:ps.map(function(p){return p.label;}),height:250,
     series:[{name:"FL比率",color:COL.main,values:rs.map(function(r){return r.m.fl;})},{name:"原価率",color:COL.c3,values:rs.map(function(r){return r.m.cost;})},{name:"人件費率",color:COL.c5,values:rs.map(function(r){return r.m.labor;})}],
-    hlines:[{y:0.60,label:"FL 悪化ライン 60%"},{y:t.costT,label:"原価目標 "+Math.round(t.costT*100)+"%",color:COL.good}],fmt:function(v){return K.pct(v);},yFmt:function(v){return Math.round(v*100)+"%";}})+(P0.mode==="day"?'<p class="xs">日ごとの原価率・FL比率は参考値です。</p>':'');
+    hlines:[{y:(C.fl.week?C.fl.week[1]/100:0.65),label:"FL 悪化ライン "+(C.fl.week?C.fl.week[1]:65)+"%"},{y:t.costT,label:"原価目標 "+Math.round(t.costT*100)+"%",color:COL.good}],fmt:function(v){return K.pct(v);},yFmt:function(v){return Math.round(v*100)+"%";}})+(P0.mode==="day"?'<p class="xs">日ごとの原価率・FL比率は参考値です。</p>':'');
 }
 function anomSection(s,P){
   var days=state.anomRange, from=days===0? 0 : (days===-1? P.a : LAST-days+1), to=days===-1? P.b : LAST;
@@ -1407,6 +1664,17 @@ function submitSection(s){
   var rate=req? sub/req:null, ml=miss.length, lv=ml>=C.aux.missing[1]?2: ml>=C.aux.missing[0]?1:0;
   var h='<div><div class="sec-t">日報の提出（直近30日）'+(lv?'<span class="tag amber" data-tip="日報の未提出の件数が基準に達しています（店の総合判定とは別の見方です）">提出率 '+K.pct(rate)+'・要確認</span>':'<span class="tag ok">提出率 '+K.pct(rate)+'</span>')+'</div>';
   h+='<div class="stats" style="margin-bottom:12px"><div><span>提出率</span><b>'+K.pct(rate)+'</b></div><div><span>未提出</span><b'+(ml?' style="color:var(--bad-ink)"':'')+'>'+ml+'</b></div><div><span>遅れ</span><b>'+late+'</b></div></div>';
+  var chkRows = [];
+  for(var j = LAST; j >= Math.max(0, LAST - 6); j--){
+    var dc = drCheckOf(s, j);
+    if(!dc.req){
+      chkRows.push('<tr><td class="l tnum">'+K.mdw(j)+'</td><td colspan="3" class="l xs">休業／日報なし</td><td></td></tr>');
+    } else {
+      var actBtn = (dc.subLv < 2 && dc.noteLv === 1) ? '<button class="btn sm" data-act="drCheckOk" data-v="'+esc(dc.key)+'">確認済にする</button>' : (dc.note === "確認済" ? '<span class="xs" style="color:var(--good-ink)">済</span>' : '');
+      chkRows.push('<tr><td class="l tnum">'+K.mdw(j)+'</td><td class="l">'+drBadge(dc.subLv, dc.sub)+'</td><td class="l">'+drBadge(dc.photoLv, dc.photo)+'</td><td class="l">'+drBadge(dc.noteLv, dc.note)+'</td><td class="l">'+actBtn+'</td></tr>');
+    }
+  }
+  h+='<div class="dr-chk-box"><div class="dr-chk-t">直近7日間の日報提出チェック（写真・記載欄）</div><div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">営業日</th><th class="l">提出</th><th class="l">写真提出</th><th class="l">記載欄</th><th class="l">確認</th></tr></thead><tbody>'+chkRows.join("")+'</tbody></table></div><p class="xs" style="margin:6px 0 0">※ 紙の日報（小口購入の貼付）の運用見直しは経理同席MTG後に決定予定のため、現行の扱いを維持しています。</p></div>';
   h+='<div class="cal">'+cal+'</div><div class="legend" style="margin-top:10px"><span><i style="background:var(--good-bg)"></i>提出</span><span><i style="background:var(--warn-bg)"></i>遅れて提出</span><span><i style="background:var(--bad)"></i>未提出</span><span><i style="background:#eef0f3"></i>休業</span><span><i style="background:var(--bad);border-radius:50%;width:6px;height:6px"></i>異常あり</span></div>';
   h+='<p class="xs" style="margin:12px 0 0"><b style="color:var(--text-2)">未提出の日：</b>'+(miss.length? esc(miss.join("、")):"なし")+'</p><p class="xs" style="margin:4px 0 0">営業日の翌朝6時までに出ていなければ未提出、翌日の正午を過ぎたら「遅れ」（仮置き）。休業日・棚卸日は除きます。</p></div>';
   return h;
@@ -1487,6 +1755,315 @@ function storeIssues(s){
   var h='<div class="tab-tools"><span class="xs">'+list.filter(function(i){return i.status!=="完了";}).length+'件が未完了</span><span class="grow"></span><button class="btn" data-act="tabIssues">課題の一覧へ</button><button class="btn primary" data-act="issueNewFor" data-v="'+s+'">'+ic("plus")+'この店の課題を追加</button></div>';
   if(!list.length) return h+empty("inbox","この店の課題はまだありません","悪化の指標が出たら「課題にする」から追加できます。");
   return h+'<div class="tbl-wrap"><table class="t"><thead><tr><th class="l">テーマ</th><th class="l">担当</th><th class="l">期限</th><th class="l">優先度</th><th class="l">状態</th></tr></thead><tbody>'+list.map(function(i){ return '<tr data-act="issueEdit" data-v="'+esc(i.id)+'" style="cursor:pointer"><td class="l wrap"><b style="font-weight:600">'+esc(i.theme)+'</b><div class="xs">'+esc(i.detail)+'</div></td><td class="l">'+esc(i.owner)+'</td><td class="l">'+dueChip(i)+'</td><td class="l"><span class="pri '+esc(i.pri)+'"></span> '+esc(i.pri)+'</td><td class="l">'+statusChip(i.status)+'</td></tr>'; }).join("")+'</tbody></table></div>';
+}
+
+/* ============================================================
+ * B-2: 売上予測（店舗別・翌月の日別予測／天気・曜日・土日祝区分／マネージャー微調整）
+ * すべて架空データ。過去の天気・曜日・土日祝区分から算出する仮ロジック。
+ * ============================================================ */
+var KEY_FC = "wh_mgmt_forecast_v1";
+state.fcStore = "POC_YAKINIKU";
+state.fcMonth = "2027-01";
+state.fcPattern = "all";
+state.fcEdits = store.get(KEY_FC, {});
+
+var FC_MODEL_STORES = [
+  { id: "POC_YAKINIKU", name: "焼肉店（POC）", format: "焼肉・もつ鍋", area: "福岡（POC対象）", baseDay: 420000, prodStd: "5,000円/h", isModel: true },
+  { id: "MDL_HIRATSUKA", name: "平塚店（モデル店）", format: "ハンバーグ", area: "首都圏", baseDay: 380000, prodStd: "7,000円/h", isModel: true },
+  { id: "MDL_TOSU", name: "鳥栖店（モデル店）", format: "ハンバーグ", area: "九州", baseDay: 350000, prodStd: "7,000円/h", isModel: true }
+];
+
+var FC_PATTERNS = {
+  "平日":       { label: "平日",         mult: 1.00, cls: "p-wd",  desc: "水・木・金（通常営業）" },
+  "月曜":       { label: "月曜",         mult: 0.88, cls: "p-mon", desc: "週初めで落ち着く傾向" },
+  "火曜":       { label: "火曜",         mult: 0.90, cls: "p-tue", desc: "平日やや弱め" },
+  "土曜":       { label: "土曜",         mult: 1.42, cls: "p-sat", desc: "ファミリー・ディナー集中" },
+  "日曜":       { label: "日曜",         mult: 1.35, cls: "p-sun", desc: "ランチ〜早めディナー中心" },
+  "祝日":       { label: "祝日",         mult: 1.48, cls: "p-hol", desc: "連休・祝日需要（元日・成人の日等）" },
+  "飛び石の祝日": { label: "飛び石の祝日", mult: 1.24, cls: "p-stp", desc: "平日に挟まれた祝日（2/11木・2/23火等）" }
+};
+var FC_PATTERN_ORDER = ["平日", "月曜", "火曜", "土曜", "日曜", "祝日", "飛び石の祝日"];
+
+var FC_WEATHER = [
+  { id: "sunny",  icon: "☀", label: "晴れ",   mult: 1.03, cls: "w-sun",  temp: [11, 13] },
+  { id: "cloudy", icon: "☁", label: "曇り",   mult: 1.00, cls: "w-cld",  temp: [9, 11] },
+  { id: "rain",   icon: "☂", label: "雨",     mult: 0.90, cls: "w-rain", temp: [7, 9] },
+  { id: "cold",   icon: "❄", label: "寒波",   mult: 0.86, cls: "w-cold", temp: [2, 4] },
+  { id: "warm",   icon: "☀", label: "暖晴",   mult: 1.06, cls: "w-warm", temp: [14, 16] }
+];
+
+var FC_HOLIDAYS = {
+  "2027-01-01": { name: "元日",       stepping: false },
+  "2027-01-11": { name: "成人の日",   stepping: false },
+  "2027-02-11": { name: "建国記念の日", stepping: true },
+  "2027-02-23": { name: "天皇誕生日", stepping: true }
+};
+
+function fcStoreInfo(id){
+  for(var i = 0; i < FC_MODEL_STORES.length; i++) if(FC_MODEL_STORES[i].id === id) return FC_MODEL_STORES[i];
+  var idx = storeIdxByCode(id);
+  if(idx >= 0){
+    var st = D.stores[idx];
+    // 直近28日平均売上をベースに算出
+    var g = K.agg(idx, [[Math.max(0, LAST - 27), LAST]]);
+    var avg = (g && g.open > 0) ? Math.round(g.sales / g.open / 1000) * 1000 : 360000;
+    return { id: st.code, name: st.name, format: st.format, area: st.area, baseDay: avg, prodStd: st.format === "焼肉" ? "5,000円/h" : "7,000円/h", isModel: false };
+  }
+  return FC_MODEL_STORES[0];
+}
+
+function fcHash(str){
+  var h = 2166136261;
+  for(var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0);
+}
+
+function fcPatternOf(isoDate, wd){
+  var hol = FC_HOLIDAYS[isoDate];
+  if(hol) return { pat: hol.stepping ? "飛び石の祝日" : "祝日", holName: hol.name };
+  if(wd === 0) return { pat: "日曜", holName: "" };
+  if(wd === 6) return { pat: "土曜", holName: "" };
+  if(wd === 1) return { pat: "月曜", holName: "" };
+  if(wd === 2) return { pat: "火曜", holName: "" };
+  return { pat: "平日", holName: "" };
+}
+
+function fcPickWeather(seed){
+  var r = seed % 100;
+  if(r < 42) return FC_WEATHER[0]; // 晴れ
+  if(r < 68) return FC_WEATHER[1]; // 曇り
+  if(r < 85) return FC_WEATHER[2]; // 雨
+  if(r < 93) return FC_WEATHER[3]; // 寒波
+  return FC_WEATHER[4];            // 暖晴
+}
+
+function fcRowsOf(storeId, ym){
+  var info = fcStoreInfo(storeId);
+  var y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+  var daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  var storeEdits = state.fcEdits[storeId + "|" + ym] || {};
+  var rows = [];
+  for(var d = 1; d <= daysInMonth; d++){
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    var wd = dt.getUTCDay();
+    var iso = y + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+    var pi = fcPatternOf(iso, wd);
+    var pDef = FC_PATTERNS[pi.pat];
+    var h1 = fcHash(storeId + "|ly|" + iso);
+    var h2 = fcHash(storeId + "|fc|" + iso);
+    var wLy = fcPickWeather(h1);
+    var wFc = fcPickWeather(h2);
+    var temp = wFc.temp[0] + (h2 % (wFc.temp[1] - wFc.temp[0] + 1));
+    // 金曜はやや強め・月初/月末微変動（仮ロジック）
+    var friBoost = (wd === 5 && pi.pat === "平日") ? 1.12 : 1.00;
+    var jitter = 0.97 + ((h2 % 7) * 0.01);
+    var autoSales = Math.round(info.baseDay * pDef.mult * wFc.mult * friBoost * jitter / 1000) * 1000;
+    // 予算（仮）：天気補正なしの標準ベース×1.02（前年＋成長目標の想定）
+    var budget = Math.round(info.baseDay * pDef.mult * friBoost * 1.02 / 1000) * 1000;
+    var ed = storeEdits[iso] || {};
+    var adj = (typeof ed.adj === "number" && !isNaN(ed.adj)) ? ed.adj : 0;
+    var memo = ed.memo || "";
+    var finalSales = Math.max(0, autoSales + adj);
+    rows.push({
+      iso: iso, d: d, wd: wd, mdw: m + "/" + d + "（" + K.WD[wd] + "）",
+      pat: pi.pat, patDef: pDef, holName: pi.holName,
+      wLy: wLy, wFc: wFc, temp: temp,
+      autoSales: autoSales, adj: adj, finalSales: finalSales, budget: budget,
+      diff: finalSales - budget, rate: budget > 0 ? finalSales / budget : null,
+      memo: memo
+    });
+  }
+  return rows;
+}
+
+function fcTotals(rows){
+  var auto = 0, adj = 0, fin = 0, bud = 0, edited = 0;
+  rows.forEach(function(r){ auto += r.autoSales; adj += r.adj; fin += r.finalSales; bud += r.budget; if(r.adj !== 0) edited++; });
+  return { auto: auto, adj: adj, fin: fin, bud: bud, diff: fin - bud, rate: bud > 0 ? fin / bud : null, edited: edited };
+}
+
+function fcRateLv(rate){
+  if(rate == null) return 0;
+  if(rate < 0.95) return 2;
+  if(rate < 1.00) return 1;
+  return 0;
+}
+
+function fcKpiStripHtml(tot){
+  var lv = fcRateLv(tot.rate);
+  var adjSign = tot.adj > 0 ? "+" : "";
+  var diffSign = tot.diff >= 0 ? "+" : "";
+  return '<div class="fc-kpis" id="fcKpis">' +
+    '<div class="kpi s0"><div class="kpi-h">自動予測（月合計）</div><div class="kpi-m"><div class="kpi-v tnum">' + K.yen(tot.auto) + '</div></div><div class="kpi-d"><span class="sub">天気・曜日・祝日区分ロジック</span></div></div>' +
+    '<div class="kpi s0"><div class="kpi-h">微調整後 予測合計' + (tot.edited ? '<span class="chip acc">' + tot.edited + '日調整</span>' : '') + '</div><div class="kpi-m"><div class="kpi-v tnum" style="color:var(--accent-2)">' + K.yen(tot.fin) + '</div></div><div class="kpi-d"><span class="dlt ' + (tot.adj === 0 ? "z" : tot.adj > 0 ? "g" : "b") + '">調整計 ' + adjSign + K.yen(tot.adj) + '</span></div></div>' +
+    '<div class="kpi s0"><div class="kpi-h">月間予算（仮）</div><div class="kpi-m"><div class="kpi-v tnum">' + K.yen(tot.bud) + '</div></div><div class="kpi-d"><span class="sub">架空のサンプル予算</span></div></div>' +
+    '<div class="kpi s' + lv + '"><div class="kpi-h">予算との比較（差異）' + (lv ? chip(lv, lv === 2 ? "未達注意" : "やや下振れ") : chip(0, "予算達成見込")) + '</div><div class="kpi-m"><div class="kpi-v tnum">' + K.pct(tot.rate) + '</div></div><div class="kpi-d"><span class="dlt ' + (tot.diff >= 0 ? "g" : "b") + '">予算差 ' + diffSign + K.yen(tot.diff) + '</span></div></div>' +
+  '</div>';
+}
+
+function fcChartHtml(rows){
+  return Chart.line({
+    title: "日別 予測売上（微調整後） vs 予算",
+    labels: rows.map(function(r){ return r.d + "日"; }),
+    tipLabels: rows.map(function(r){ return r.mdw + "［" + r.pat + "・" + r.wFc.label + "］"; }),
+    height: 220,
+    series: [
+      { name: "予測売上（微調整後）", color: COL.main, values: rows.map(function(r){ return r.finalSales; }) },
+      { name: "月間予算（仮）", color: COL.budget, values: rows.map(function(r){ return r.budget; }), dash: true }
+    ],
+    fmt: function(v){ return K.yen(v); },
+    yFmt: function(v){ return K.yenM(v); }
+  });
+}
+
+function viewForecast(){
+  var info = fcStoreInfo(state.fcStore);
+  var rows = fcRowsOf(state.fcStore, state.fcMonth);
+  var tot = fcTotals(rows);
+  var filtered = state.fcPattern === "all" ? rows : rows.filter(function(r){ return r.pat === state.fcPattern; });
+
+  // 店舗オプション（モデル店3店を先頭にグループ化）
+  var optModel = FC_MODEL_STORES.map(function(s){
+    return '<option value="' + esc(s.id) + '"' + (state.fcStore === s.id ? " selected" : "") + '>' + esc(s.name + "（" + s.format + "）") + '</option>';
+  }).join("");
+  var optOther = D.stores.map(function(st){
+    return '<option value="' + esc(st.code) + '"' + (state.fcStore === st.code ? " selected" : "") + '>' + esc(st.code + "　" + st.name + "（" + st.format + "）") + '</option>';
+  }).join("");
+
+  var h = '';
+  // ロジック説明バナー
+  h += '<div class="note-card fc-banner"><div class="ic">' + ic("forecast") + '</div><div>' +
+    '<b>過去の天気・曜日・土日祝区分から算出（仮ロジック）</b>' +
+    '<div class="xs" style="margin-top:3px">月末に翌月分を自動予測し、マネージャーが期日までに微調整して予算を立てる想定です。天気は「前年同日の実績」と「今回の予報」の両方を表示しています。（すべて架空のサンプルデータ）</div>' +
+  '</div></div>';
+
+  // コントロールバー
+  h += '<div class="card fc-ctrl">' +
+    '<div class="fc-ctrl-row">' +
+      '<div class="fc-field"><label for="fcStore">対象店舗</label><select id="fcStore"><optgroup label="モデル店（POC・優先3店）">' + optModel + '</optgroup><optgroup label="全17店（サンプル）">' + optOther + '</optgroup></select></div>' +
+      '<div class="fc-field"><label>対象月</label><div class="seg">' +
+        '<button class="' + (state.fcMonth === "2027-01" ? "on" : "") + '" data-act="fcMonth" data-v="2027-01">2027年1月（翌月）</button>' +
+        '<button class="' + (state.fcMonth === "2027-02" ? "on" : "") + '" data-act="fcMonth" data-v="2027-02">2027年2月（飛び石祝日あり）</button>' +
+      '</div></div>' +
+      '<div class="fc-store-meta"><span class="tag">' + esc(info.format) + '</span><span class="tag">' + esc(info.area) + '</span><span class="xs">基準日商(仮) ' + K.yen(info.baseDay) + '</span></div>' +
+      '<div class="grow"></div>' +
+      '<button class="btn sm" data-act="fcReset" data-tip="この店舗・月のマネージャー微調整を0円に戻します">' + ic("reset") + '微調整をリセット</button>' +
+    '</div>' +
+    '<div class="fc-pats" aria-label="区分フィルタ">' +
+      '<button class="fc-pat-btn' + (state.fcPattern === "all" ? " on" : "") + '" data-act="fcPattern" data-v="all">全区分（' + rows.length + '日）</button>' +
+      FC_PATTERN_ORDER.map(function(p){
+        var cnt = rows.filter(function(r){ return r.pat === p; }).length;
+        var def = FC_PATTERNS[p];
+        return '<button class="fc-pat-btn ' + def.cls + (state.fcPattern === p ? " on" : "") + '" data-act="fcPattern" data-v="' + p + '" data-tip="' + esc(def.desc + "／係数 ×" + def.mult.toFixed(2)) + '">' +
+          esc(def.label) + '<small>×' + def.mult.toFixed(2) + '（' + cnt + '）</small></button>';
+      }).join("") +
+    '</div>' +
+  '</div>';
+
+  // サマリーKPI
+  h += fcKpiStripHtml(tot);
+
+  // チャート
+  h += '<div class="card"><div class="card-h"><h2>日別 予測と予算の比較（' + esc(info.name) + '・' + state.fcMonth.replace("-", "年") + '月）</h2><span class="desc">マネージャー微調整を入力するとグラフと月合計が即時に更新されます</span></div><div id="fcChartBox">' + fcChartHtml(rows) + '</div></div>';
+
+  // 日別予測テーブル
+  h += '<div class="card flush"><div class="h-row" style="padding:16px 20px 8px"><h2>翌月の日別 売上予測・マネージャー微調整</h2><span class="xs">微調整欄に増減額（円）を入れるか、±5%ボタンで調整できます（入力値はこのPCに自動保存）</span></div>';
+  h += '<div class="tbl-wrap bare"><table class="t compact fc-tbl"><thead><tr>' +
+    '<th class="l">日付・曜日</th>' +
+    '<th class="l">区分</th>' +
+    '<th class="l">天気（前年実績 ／ 今回予報）</th>' +
+    '<th>自動予測</th>' +
+    '<th class="l">マネージャー微調整（円）</th>' +
+    '<th>調整後 予測</th>' +
+    '<th>予算（仮）</th>' +
+    '<th>予算比較</th>' +
+    '<th class="l">メモ</th>' +
+  '</tr></thead><tbody>';
+
+  filtered.forEach(function(r){
+    var lv = fcRateLv(r.rate);
+    var wPct = Math.round((r.wFc.mult - 1) * 100);
+    var wPctStr = (wPct > 0 ? "+" : "") + wPct + "%";
+    var diffSign = r.diff >= 0 ? "+" : "";
+    h += '<tr data-fc-row="' + r.iso + '" class="' + (r.adj !== 0 ? "fc-edited" : "") + '">' +
+      '<td class="l tnum"><b>' + esc(r.mdw) + '</b>' + (r.holName ? '<div class="xs" style="color:var(--bad-ink)">' + esc(r.holName) + '</div>' : '') + '</td>' +
+      '<td class="l"><span class="fc-chip ' + r.patDef.cls + '">' + esc(r.pat) + '</span></td>' +
+      '<td class="l"><div class="fc-wpair">' +
+        '<span class="fc-w prev" data-tip="前年同日の天気実績"><em>実績</em> ' + r.wLy.icon + ' ' + esc(r.wLy.label) + '</span>' +
+        '<span class="fc-w ' + r.wFc.cls + '" data-tip="今回予報（天気補正 ' + wPctStr + '）"><em>予報</em> ' + r.wFc.icon + ' ' + esc(r.wFc.label) + ' ' + r.temp + '℃ <small>(' + wPctStr + ')</small></span>' +
+      '</div></td>' +
+      '<td class="tnum">' + K.yen(r.autoSales) + '</td>' +
+      '<td class="l"><div class="fc-adj-wrap">' +
+        '<input type="number" step="5000" class="fc-adj-in tnum" data-fc-adj="' + r.iso + '" value="' + r.adj + '" aria-label="' + esc(r.mdw) + 'の微調整額（円）">' +
+        '<button class="btn sm fc-qbtn" data-act="fcQuick" data-v="' + r.iso + '|-5" title="-5%">-5%</button>' +
+        '<button class="btn sm fc-qbtn" data-act="fcQuick" data-v="' + r.iso + '|0" title="リセット">0</button>' +
+        '<button class="btn sm fc-qbtn" data-act="fcQuick" data-v="' + r.iso + '|5" title="+5%">+5%</button>' +
+      '</div></td>' +
+      '<td class="tnum fc-fin"><b>' + K.yen(r.finalSales) + '</b></td>' +
+      '<td class="tnum">' + K.yen(r.budget) + '</td>' +
+      '<td class="tnum fc-cmp' + (lv ? ' c' + lv : '') + '"><b>' + K.pct(r.rate) + '</b><span class="d">' + diffSign + K.yen(r.diff) + '</span></td>' +
+      '<td class="l"><input type="text" class="fc-memo-in" data-fc-memo="' + r.iso + '" value="' + esc(r.memo) + '" placeholder="イベント・団体等"></td>' +
+    '</tr>';
+  });
+
+  // 合計行
+  var tDiffSign = tot.diff >= 0 ? "+" : "";
+  var tAdjSign = tot.adj > 0 ? "+" : "";
+  h += '<tr class="total" id="fcTotalRow">' +
+    '<td class="l" colspan="3">月間合計（全' + rows.length + '日）</td>' +
+    '<td class="tnum">' + K.yen(tot.auto) + '</td>' +
+    '<td class="l tnum">' + tAdjSign + K.yen(tot.adj) + '</td>' +
+    '<td class="tnum"><b>' + K.yen(tot.fin) + '</b></td>' +
+    '<td class="tnum">' + K.yen(tot.bud) + '</td>' +
+    '<td class="tnum"><b>' + K.pct(tot.rate) + '</b><span class="d">' + tDiffSign + K.yen(tot.diff) + '</span></td>' +
+    '<td></td>' +
+  '</tr>';
+  h += '</tbody></table></div></div>';
+  return h;
+}
+
+function saveFcEdit(iso, patch){
+  var k = state.fcStore + "|" + state.fcMonth;
+  if(!state.fcEdits[k]) state.fcEdits[k] = {};
+  var cur = state.fcEdits[k][iso] || { adj: 0, memo: "" };
+  if(patch.adj !== undefined) cur.adj = patch.adj;
+  if(patch.memo !== undefined) cur.memo = patch.memo;
+  state.fcEdits[k][iso] = cur;
+  store.set(KEY_FC, state.fcEdits);
+}
+
+function updateForecastLive(iso){
+  var rows = fcRowsOf(state.fcStore, state.fcMonth);
+  var tot = fcTotals(rows);
+  var r = rows.find(function(x){ return x.iso === iso; });
+  if(r){
+    var tr = document.querySelector('tr[data-fc-row="' + iso + '"]');
+    if(tr){
+      tr.classList.toggle("fc-edited", r.adj !== 0);
+      var finEl = tr.querySelector(".fc-fin");
+      if(finEl) finEl.innerHTML = '<b>' + K.yen(r.finalSales) + '</b>';
+      var cmpEl = tr.querySelector(".fc-cmp");
+      if(cmpEl){
+        var lv = fcRateLv(r.rate);
+        cmpEl.className = "tnum fc-cmp" + (lv ? " c" + lv : "");
+        cmpEl.innerHTML = '<b>' + K.pct(r.rate) + '</b><span class="d">' + (r.diff >= 0 ? "+" : "") + K.yen(r.diff) + '</span>';
+      }
+    }
+  }
+  var kpis = $("#fcKpis");
+  if(kpis) kpis.outerHTML = fcKpiStripHtml(tot);
+  var trTot = $("#fcTotalRow");
+  if(trTot){
+    var tDiffSign = tot.diff >= 0 ? "+" : "", tAdjSign = tot.adj > 0 ? "+" : "";
+    trTot.innerHTML = '<td class="l" colspan="3">月間合計（全' + rows.length + '日）</td>' +
+      '<td class="tnum">' + K.yen(tot.auto) + '</td>' +
+      '<td class="l tnum">' + tAdjSign + K.yen(tot.adj) + '</td>' +
+      '<td class="tnum"><b>' + K.yen(tot.fin) + '</b></td>' +
+      '<td class="tnum">' + K.yen(tot.bud) + '</td>' +
+      '<td class="tnum"><b>' + K.pct(tot.rate) + '</b><span class="d">' + tDiffSign + K.yen(tot.diff) + '</span></td><td></td>';
+  }
+  var chartBox = $("#fcChartBox");
+  if(chartBox){ chartBox.innerHTML = fcChartHtml(rows); Chart.bind(chartBox); }
 }
 
 /* ---------- 課題と実行 ---------- */
@@ -1631,7 +2208,7 @@ function viewReport(){
   var nxt=I.filter(function(i){return i.status!=="完了"&&i.status!=="保留"&&i.due>=K.iso(TODAY)&&K.idxIso(i.due)<=TODAY+7;}).sort(function(a,b){return a.due.localeCompare(b.due);});
   h+='<div class="keep"><h4><span class="n">8</span>来週の予定と、ご判断いただきたいこと</h4><div class="two"><div><div class="xs" style="font-weight:600;color:var(--text-2);margin-bottom:4px">来週が期限の課題</div>'+(nxt.length?'<ul class="plain sm">'+nxt.map(function(i){return '<li><span class="tnum">'+K.md(K.idxIso(i.due))+'</span> '+esc(issueStoreName(i)+"："+i.theme+"（"+i.owner+"）")+'</li>';}).join("")+'</ul>':'<p>なし</p>')+'</div>';
   h+='<div><div class="xs" style="font-weight:600;color:var(--text-2);margin-bottom:4px">ご判断いただきたいこと <span class="noprint" style="font-weight:400">（ここは書き換えられます）</span></div><textarea id="repComment" rows="6" class="noprint" aria-label="ご判断いただきたいこと">'+esc(cmt)+'</textarea><div class="comment" id="repCommentPrint">'+esc(cmt)+'</div></div></div></div>';
-  h+='<div class="foot">指標の定義：'+esc(C.specStatus)+'。原価率＝仕入÷売上、人件費率＝ジョブカンの人件費（賃金のみ）÷売上、FL比率＝（原価＋人件費）÷売上。比率は期間の合計から計算。判定は 正常／注意／悪化。個人名は載せていません。</div></div>';
+  h+='<div class="foot">指標の定義：'+esc(C.specStatus)+'。原価率＝仕入÷売上、人件費率＝総人件費（ジョブカン賃金＋交通費［仮］＋法定福利費［仮15%］・日次更新）÷売上、FL比率＝（原価＋人件費）÷売上。比率は期間の合計から計算。判定は 正常／注意／悪化。個人名は載せていません。</div></div>';
   return h;
 }
 
@@ -1646,7 +2223,7 @@ var DECISIONS=[
   ["客数の定義","人数","客数・客単価。POSが組数ならその扱い","POS確認"],
   ["原価率の取り方","週は仕入÷売上（参考値）、月は暫定→確定","原価率の見せ方（暫定／確定の表示）。棚卸の頻度、「その他」科目の扱い","取締役・経理"],
   ["原価率の目標","ハンバーグ31%／ステーキ33%／併設32%","原価率の判定。店ごとの目標にするか","取締役"],
-  ["人件費の範囲・目標","ジョブカンの賃金のみ／目標26%（共通）","人件費率の数字と判定。社員・店長の給与、法定福利費を含めるか","取締役"],
+  ["人件費の範囲・目標（交通費・法定福利費）","賃金＋交通費（仮）＋法定福利費（仮15%）で日次反映／目標31%（仮）","実交通費リスト・法定福利費率の受領後に仮置き値を差し替え","取締役"],
   ["FL比率の基準","60%超＝悪化、58%超＝注意（共通）","FL比率の判定。業態別にするか","取締役"],
   ["悪化の基準値","予算比・前年比・客数・客単価は設計書3章の表","全画面の色。特に「注意」の幅","取締役"],
   ["日次で判定する指標","予算比・前年比・人件費率のみ","日表示の色と判定","取締役"],
@@ -1918,14 +2495,14 @@ function viewRecon(){
   var imported=budgetImported();
   h+='<div class="note-card amber"><div class="ic">'+ic("alert")+'</div><div><b>予算は仮のデータです。</b><div class="xs" style="margin-top:2px">'+(imported?'予算CSVを取り込んだ店・日は、その値を使っています。取り込んでいない分はサンプルの予算です。':'いまの予算はサンプルの架空の値で、わっはっはの実際の予算ではありません。')+'予算表の形式が決まったら、「データ取込」から取り込めます。</div></div></div>';
   h+='<div class="rstrip"><div><span>予算（仮）</span><b class="tnum">'+K.yenM(tb)+'</b></div><div><span>POS売上</span><b class="tnum">'+K.yenM(ts)+'</b></div><div><span>予算比</span><b class="tnum">'+K.pct(tb>0?ts/tb:null)+'</b></div><div><span>日報の未提出</span><b class="tnum'+(tm?' w':'')+'">'+tm+'<small>日</small></b></div><div><span>POS未取込</span><b class="tnum'+(ti?' w':'')+'">'+ti+'<small>日</small></b></div><div><span>要確認の店</span><b class="tnum'+(tn?' w':'')+'">'+tn+'<small>店</small></b></div></div>';
-  h+='<div class="card flush"><div class="h-row" style="padding:16px 20px 0"><h2>店ごとの突合</h2><span class="xs">'+esc(P.label)+'　予算・POS売上・日報を、店ごとに並べて確認します'+q("予算比＝POS売上÷予算。日報の提出・遅れ、POSが取り込めず日報の値で暫定にした日、日報とPOSの売上の差、未解決の異常を並べています。")+'</span></div><div class="tbl-wrap bare"><table class="t compact"><thead><tr><th class="l">店</th><th>予算（仮）</th><th>POS売上</th><th>差</th><th>予算比</th><th>日報提出</th><th>未提出</th><th>遅れ</th><th>POS未取込</th><th>日報との差</th><th>異常（未解決）</th><th class="l">突合</th></tr></thead><tbody>';
+  h+='<div class="card flush"><div class="h-row" style="padding:16px 20px 0"><h2>店ごとの突合</h2><span class="xs">'+esc(P.label)+'　予算・POS売上・日報を、店ごとに並べて確認します'+q("予算比＝POS売上÷予算。日報の提出・遅れ、POSが取り込めず日報の値で暫定にした日、日報とPOSの売上の差、未解決の異常を並べています。")+'</span></div><div class="tbl-wrap bare"><table class="t compact"><thead><tr><th class="l">店</th><th>予算（仮）</th><th>POS売上</th><th>差</th><th>予算比</th><th>日報提出</th><th class="l">提出チェック（直近：提出／写真／記載）</th><th>未提出</th><th>遅れ</th><th>POS未取込</th><th>日報との差</th><th>異常（未解決）</th><th class="l">突合</th></tr></thead><tbody>';
   rows.forEach(function(r){ var lv=K.lowLv(r.rate!=null?Math.round(r.rate*1e4)/1e4:null,K.C.low.budget[P.mode]);
-    h+='<tr><td class="l"><button class="lnk" data-act="reconStore" data-v="'+r.s+'">'+esc(sname(r.s))+'</button></td><td class="tnum">'+K.num(r.budget)+'</td><td class="tnum">'+K.num(r.sales)+'</td><td class="tnum">'+(r.diff>=0?"+":"−")+K.num(Math.abs(r.diff))+'</td><td class="tnum'+(lv?" c"+lv:"")+'">'+K.pct(r.rate)+'</td><td class="tnum">'+r.sub+'/'+r.req+'</td><td class="tnum'+(r.miss?" c1":"")+'">'+(r.miss||"")+'</td><td class="tnum">'+(r.late||"")+'</td><td class="tnum'+(r.imp?" c1":"")+'">'+(r.imp||"")+'</td><td class="tnum'+(r.rsDiff&&Math.abs(r.rsDiff)>=1?" c1":"")+'">'+(r.rn?(r.rsDiff===0?"一致":(r.rsDiff>0?"+":"−")+K.num(Math.abs(r.rsDiff))):'<span class="muted">—</span>')+'</td><td class="tnum">'+(r.ac?r.ac+'（'+(r.ao||0)+'）':"")+'</td><td class="l">'+(r.flags.length?'<span class="tag amber" data-tip="'+esc(r.flags.join(" ／ "))+'">要確認 '+r.flags.length+'</span>':'<span class="tag ok">突合OK</span>')+'</td></tr>'; });
+    h+='<tr><td class="l"><button class="lnk" data-act="reconStore" data-v="'+r.s+'">'+esc(sname(r.s))+'</button></td><td class="tnum">'+K.num(r.budget)+'</td><td class="tnum">'+K.num(r.sales)+'</td><td class="tnum">'+(r.diff>=0?"+":"−")+K.num(Math.abs(r.diff))+'</td><td class="tnum'+(lv?" c"+lv:"")+'">'+K.pct(r.rate)+'</td><td class="tnum">'+r.sub+'/'+r.req+'</td><td class="l">'+(function(){var dc=drCheckOf(r.s,LAST); return dc.req?(drBadge(dc.subLv,dc.sub)+" "+drBadge(dc.photoLv,dc.photo)+" "+drBadge(dc.noteLv,dc.note)):'<span class="xs">休業</span>';})()+'</td><td class="tnum'+(r.miss?" c1":"")+'">'+(r.miss||"")+'</td><td class="tnum">'+(r.late||"")+'</td><td class="tnum'+(r.imp?" c1":"")+'">'+(r.imp||"")+'</td><td class="tnum'+(r.rsDiff&&Math.abs(r.rsDiff)>=1?" c1":"")+'">'+(r.rn?(r.rsDiff===0?"一致":(r.rsDiff>0?"+":"−")+K.num(Math.abs(r.rsDiff))):'<span class="muted">—</span>')+'</td><td class="tnum">'+(r.ac?r.ac+'（'+(r.ao||0)+'）':"")+'</td><td class="l">'+(r.flags.length?'<span class="tag amber" data-tip="'+esc(r.flags.join(" ／ "))+'">要確認 '+r.flags.length+'</span>':'<span class="tag ok">突合OK</span>')+'</td></tr>'; });
   h+='</tbody></table></div></div>';
-  h+='<div class="xs" style="margin:-4px 2px 16px;color:var(--text-3)">「日報との差」は、日報の売上（日報CSVを取り込んだ日）とPOS売上の差です。取り込んでいなければ「—」になります。</div>';
+  h+='<div class="xs" style="margin:-4px 2px 16px;color:var(--text-3)">「日報との差」は、日報の売上（日報CSVを取り込んだ日）とPOS売上の差です。取り込んでいなければ「—」になります。／ ※小口購入（インフォマート外）の扱いは経理同席MTG後に確定予定のため、現行のままとし提出・写真・記載欄の確認ステータスのみ表示しています。</div>';
   // 日別
   var st=state.reconStore, ds=P.a, de=P.b; if(P.mode==="day"){ ds=Math.max(0,P.a-6); de=P.a; }
-  h+='<div class="card flush"><div class="h-row" style="padding:16px 20px 12px"><h2>日別の突合</h2><select id="reconStore" aria-label="店を選ぶ">'+optList(D.stores.map(function(x,i){return [i,x.code+"　"+x.name];}),st)+'</select><span class="xs">'+K.md(ds)+'〜'+K.md(de)+'</span></div><div class="tbl-wrap bare" style="max-height:420px"><table class="t compact"><thead><tr><th class="l">日付</th><th>予算（仮）</th><th>POS売上</th><th>差</th><th>予算比</th><th class="l">日報</th><th>日報の売上</th><th>POSとの差</th><th class="l">POS</th><th>異常</th></tr></thead><tbody>';
+  h+='<div class="card flush"><div class="h-row" style="padding:16px 20px 12px"><h2>日別の突合</h2><select id="reconStore" aria-label="店を選ぶ">'+optList(D.stores.map(function(x,i){return [i,x.code+"　"+x.name];}),st)+'</select><span class="xs">'+K.md(ds)+'〜'+K.md(de)+'</span></div><div class="tbl-wrap bare" style="max-height:420px"><table class="t compact"><thead><tr><th class="l">日付</th><th>予算（仮）</th><th>POS売上</th><th>差</th><th>予算比</th><th class="l">日報チェック（提出／写真／記載欄）</th><th>日報の売上</th><th>POSとの差</th><th class="l">POS</th><th>異常</th></tr></thead><tbody>';
   for(var t=de;t>=ds;t--){
     var op=D.f.open[st][t]===1, sa=D.f.sales[st][t], bu=D.f.budget[st][t], rsv=K.EXTRA.rsales[st][t], rq=D.f.req[st][t], sb=D.f.sub[st][t], lt=D.f.late[st][t];
     var an=K.AN.filter(function(a){return a.s===st&&a.d===t;}), ao=an.filter(K.anomOpen).length, rt=bu>0?sa/bu:null;
@@ -2036,12 +2613,14 @@ document.addEventListener("change",function(e){
 });
 
 /* ---------- 描画 ---------- */
-var TABS=[["summary","全店のまとめ","summary"],["store","店ごとの詳細","store"],["recon","予算と日報の突合","recon"],["issues","課題と実行","issues"],["report","週次レポート","report"],["data","データ取込","data"],["settings","設定・バックアップ","settings"],["help","指標の定義・決めること","help"]];
+var TABS=[["summary","全店のまとめ","summary"],["store","店ごとの詳細","store"],["forecast","売上予測","forecast"],["recon","予算と日報の突合","recon"],["issues","課題と実行","issues"],["report","週次レポート","report"],["data","データ取込","data"],["settings","設定・バックアップ","settings"],["help","指標の定義・決めること","help"]];
 var SAMPLE='<span class="sample-pill" data-tip="画面の店名・数字はすべて架空のサンプルです。実在の売上・店舗の数字ではありません。">サンプル（架空データ）</span>';
+function dailyBadge(){ return '<span class="daily-pill" data-tip="POS売上・ジョブカン賃金・交通費（仮）・法定福利費（仮）を日次で自動反映する想定です"><i></i>最終更新：'+K.md(TODAY)+' 日次更新</span>'; }
 function topbar(){
   var t=state.tab, P=curP(), left="", right="";
   if(t==="summary"){ left='<div><h1>全店のまとめ</h1><div class="sub">'+periodSub(P)+'</div></div>'; right=periodControls(); }
   else if(t==="store"){ left='<div><div class="kick">店ごとの詳細</div><div class="store-pick" style="margin-top:2px"><button class="btn icon" data-act="storeShift" data-v="-1" aria-label="前の店" data-tip="前の店">'+ic("left")+'</button><select id="storeSel" aria-label="店を選ぶ">'+optList(D.stores.map(function(x,i){return [i,x.code+"　"+x.name];}),state.store)+'</select><button class="btn icon" data-act="storeShift" data-v="1" aria-label="次の店" data-tip="次の店">'+ic("right")+'</button></div></div>'; right=periodControls(); }
+  else if(t==="forecast"){ left='<div><h1>売上予測（翌月・日別）</h1><div class="sub">天気・曜日・土日祝区分（仮ロジック）＋マネージャー微調整</div></div>'; }
   else if(t==="recon"){ left='<div><h1>予算と日報の突合</h1><div class="sub">'+periodSub(P)+'</div></div>'; right=periodControls(); }
   else if(t==="data"){ left='<div><h1>データ取込</h1><div class="sub">POS・ジョブカン・予算・日報のCSVを取り込みます</div></div>'; }
   else if(t==="settings"){ left='<div><h1>設定・バックアップ</h1><div class="sub">判定の基準（仮置き）・実際の店名・保存</div></div>'; }
@@ -2049,15 +2628,22 @@ function topbar(){
   else if(t==="report"){ left='<div><h1>週次レポート</h1><div class="sub">社長向けの1枚資料・A4で印刷できます</div></div>'; right='<select id="repWeek" aria-label="対象の週">'+optList(repWeeks(),state.repWeek)+'</select><button class="btn primary" data-act="print" data-tip="印刷画面で「PDFに保存」を選ぶとPDFになります。「ヘッダーとフッター」は外すときれいです。">'+ic("print")+'印刷・PDF</button>'; }
   else { left='<div><h1>指標の定義・決めること</h1><div class="sub">数字の意味・色の基準・これから決めること</div></div>'; }
   var nimp=impStore.log.length?'<span class="imp-pill" data-tip="CSVを取り込んだ数字が混ざっています（サンプルに戻すには「データ取込」の履歴から）">CSV取込 '+impStore.log.length+'件</span>':'';
-  return left+'<div class="tright">'+right+nimp+SAMPLE+'</div>';
+  var mbtn='<button class="btn icon mob-menu-btn" data-act="toggleNav" aria-label="メニューを開く">'+ic("menu")+'</button>';
+  return '<div class="tleft">'+mbtn+left+'</div><div class="tright">'+right+dailyBadge()+nimp+SAMPLE+'</div>';
 }
 function render(keepScroll){
   var y=window.scrollY;
-  var v=state.tab==="summary"?viewSummary():state.tab==="store"?viewStore():state.tab==="issues"?viewIssues():state.tab==="report"?viewReport():state.tab==="recon"?viewRecon():state.tab==="data"?viewData():state.tab==="settings"?viewSettings():viewHelp();
+  var v=state.tab==="summary"?viewSummary():state.tab==="store"?viewStore():state.tab==="forecast"?viewForecast():state.tab==="issues"?viewIssues():state.tab==="report"?viewReport():state.tab==="recon"?viewRecon():state.tab==="data"?viewData():state.tab==="settings"?viewSettings():viewHelp();
   var cntBad=K.all(curP()).cnt[2], od=state.issues.filter(isOver).length;
   $("#nav").innerHTML='<div class="nav-label">メニュー</div>'+TABS.map(function(t){ var c=t[0]==="summary"&&cntBad? cntBad : t[0]==="issues"&&od? od : 0;
     return '<button class="'+(state.tab===t[0]?"on":"")+'" data-act="tab" data-v="'+t[0]+'"'+(state.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2])+'<span>'+t[1]+'</span>'+(c?'<span class="cnt" data-tip="'+(t[0]==="summary"?"悪化の店の数":"期限切れの課題の数")+'">'+c+'</span>':'')+'</button>'; }).join("");
   $("#topbar").innerHTML=topbar();
+  var qn=$("#qnav");
+  if(qn){
+    var Q=[["summary","全店まとめ"],["store","店の詳細"],["forecast","売上予測"],["recon","予算・日報"],["issues","課題"],["report","週次報告"]];
+    qn.innerHTML=Q.map(function(x){ return '<button class="'+(state.tab===x[0]?"on":"")+'" data-act="tab" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join("");
+  }
+  document.body.classList.toggle("nav-open", !!state.navOpen);
   var view=$("#view");
   if(!keepScroll){ view.style.animation="none"; void view.offsetWidth; view.style.animation=""; }
   view.innerHTML=v;
@@ -2079,7 +2665,7 @@ function setStatus(id,s){ var ch=false; state.issues.forEach(function(x){ if(x.i
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-act]"); if(!t) return;
   var act=t.getAttribute("data-act"), v=t.getAttribute("data-v");
-  if(act==="tab"){ state.tab=v; render(); }
+  if(act==="tab"){ state.tab=v; state.navOpen=false; render(); }
   else if(act==="tabIssues"){ state.tab="issues"; render(); }
   else if(act==="segPick"){ var inp=document.getElementById(t.getAttribute("data-for")); if(inp){ inp.value=v; Array.prototype.forEach.call(t.parentNode.children,function(b){ b.classList.toggle("on",b===t); b.setAttribute("aria-checked",b===t); }); } }
   else if(act==="yieldAll"){ state.yieldAll=!state.yieldAll; render(true); }
@@ -2109,6 +2695,26 @@ document.addEventListener("click",function(e){
   else if(act==="issueExport"){ var blob=new Blob([JSON.stringify(state.issues,null,1)],{type:"application/json"}), a2=document.createElement("a"); a2.href=URL.createObjectURL(blob); a2.download="課題一覧_サンプル.json"; document.body.appendChild(a2); a2.click(); a2.remove(); }
   else if(act==="issueImport"){ $("#issueFile").click(); }
   else if(act==="issueReset"){ if(confirm("課題を初期のサンプルに戻します（追加・編集した内容は消えます）。よろしいですか？")){ state.issues=D.issues.slice(); saveIssues(); render(true); toast("初期状態に戻しました"); } }
+  else if(act==="toggleNav"){ state.navOpen=!state.navOpen; document.body.classList.toggle("nav-open",state.navOpen); }
+  else if(act==="closeNav"){ state.navOpen=false; document.body.classList.remove("nav-open"); }
+  else if(act==="drCheckOk"){ state.drCheck[v]="ok"; store.set(KEY_DRCHK,state.drCheck); render(true); toast("日報の記載欄を確認済にしました"); }
+  else if(act==="fcMonth"){ state.fcMonth=v; state.fcPattern="all"; render(true); }
+  else if(act==="fcPattern"){ state.fcPattern=v; render(true); }
+  else if(act==="fcQuick"){
+    var fp=v.split("|"), fiso=fp[0], fpct=+fp[1];
+    var frows=fcRowsOf(state.fcStore,state.fcMonth), frow=frows.find(function(x){return x.iso===fiso;});
+    if(frow){
+      var nadj = fpct===0 ? 0 : Math.round(frow.autoSales * (fpct/100) / 1000) * 1000;
+      saveFcEdit(fiso,{adj:nadj});
+      var inp=document.querySelector('input[data-fc-adj="'+fiso+'"]');
+      if(inp) inp.value=String(nadj);
+      updateForecastLive(fiso);
+    }
+  }
+  else if(act==="fcReset"){
+    var fk=state.fcStore+"|"+state.fcMonth;
+    delete state.fcEdits[fk]; store.set(KEY_FC,state.fcEdits); render(true); toast("この店舗・月の微調整をリセットしました");
+  }
   else if(act==="print"){ window.print(); }
 });
 document.addEventListener("change",function(e){
@@ -2118,7 +2724,7 @@ document.addEventListener("change",function(e){
     anomRange:function(){state.anomRange=+t.value;},anomOpen:function(){state.anomOpen=t.checked;},menuWeek:function(){state.menuWeek=+t.value;},
     menuSort:function(){state.menuSort=t.value;},yieldCut:function(){state.yieldCut=+t.value;},
     ifStore:function(){state.issueF.store=t.value;},ifStatus:function(){state.issueF.status=t.value;},ifOwner:function(){state.issueF.owner=t.value;},
-    repWeek:function(){state.repWeek=+t.value;}};
+    repWeek:function(){state.repWeek=+t.value;},fcStore:function(){state.fcStore=t.value;state.fcPattern="all";}};
   if(id==="pDate"){ if(t.value){ state.anchors.day=K.idxIso(t.value); clampAnchor(); render(true);} }
   else if(sets[id]){ sets[id](); render(true); }
   else if(id==="issueFile"){
@@ -2134,6 +2740,14 @@ document.addEventListener("input",function(e){
   if(t.id==="mDue"){ var f=$("#mDueF"); if(f) f.textContent=dueJp(t.value); }
   else if(t.id==="ifQ"){ state.issueF.q=t.value; var pos=t.selectionStart; render(true); var n=$("#ifQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }
   else if(t.id==="repComment"){ var all_=store.get(KEY_CMT,{}); all_[String(state.repWeek)]=t.value; store.set(KEY_CMT,all_); var p=$("#repCommentPrint"); if(p) p.textContent=t.value; }
+  else if(t.hasAttribute("data-fc-adj")){
+    var fiso2=t.getAttribute("data-fc-adj"), fval=parseInt(t.value,10); if(isNaN(fval)) fval=0;
+    saveFcEdit(fiso2,{adj:fval}); updateForecastLive(fiso2);
+  }
+  else if(t.hasAttribute("data-fc-memo")){
+    var fiso3=t.getAttribute("data-fc-memo");
+    saveFcEdit(fiso3,{memo:t.value});
+  }
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){ closeModal(); }
@@ -2158,7 +2772,7 @@ window.addEventListener("scroll",hideTip,{passive:true});
 var rsT=null; window.addEventListener("resize",function(){ clearTimeout(rsT); rsT=setTimeout(function(){ Chart.bind($("#view")); },150); });
 window.addEventListener("beforeprint",function(){ Chart.bind($("#view")); });
 document.addEventListener("DOMContentLoaded",function(){
-  $("#sideFoot").innerHTML='<b>サンプル（架空データ）</b><br>店名・数字はすべて架空です。<br><span class="tnum">データは '+K.mdw(LAST)+' まで</span><br>今日は '+K.mdw(TODAY)+' の想定<br><span style="color:var(--text-4)">'+esc(C.specStatus)+'</span>';
+  $("#sideFoot").innerHTML='<b>サンプル（架空データ）</b><br>店名・数字はすべて架空です。<br><span class="tnum">データは '+K.mdw(LAST)+' まで</span><br>今日は '+K.mdw(TODAY)+' の想定<br><b style="color:var(--good-ink)">最終更新：'+K.md(TODAY)+' 日次更新</b><br><span style="color:var(--text-4)">'+esc(C.specStatus)+'</span>';
   render();
 });
 window.__app={state:state,render:render,K:K,D:D};
