@@ -623,9 +623,9 @@ select.warnsel{border:2px solid var(--warn);background-color:var(--warn-bg)}
   .tleft{flex:1 1 100%}
   .ttl{flex:1 1 auto}
   .tright{width:100%;margin-left:0}
-  /* クイックメニュー：折り返して全項目を表示 */
-  .qnav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--border-2)}
-  .qnav button{border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);border-radius:var(--r);padding:6px 10px;font-size:14px;font-weight:700;white-space:nowrap;min-height:40px;flex:1 1 auto}
+  /* クイックメニュー：8項目を格子に並べる（4列×2段。600px以下は2列×4段）。名前は省略せず、文字の折り返し・はみ出しを出さない */
+  .qnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--border-2)}
+  .qnav button{border:1px solid var(--border-2);background:var(--surface);color:var(--text-2);border-radius:var(--r);padding:6px 4px;font-size:14px;font-weight:700;white-space:nowrap;min-height:40px;min-width:0;overflow:hidden}
   .qnav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
   .content{padding:14px}
   .kpis{gap:10px}
@@ -742,6 +742,193 @@ select.warnsel{border:2px solid var(--warn);background-color:var(--warn-bg)}
   table.t.fc-tbl td.fc-pt{text-align:right}
   .fc-tbl tr.total{grid-template-areas:"dt dt" "au bud" "adj adj" "fin cmp"}
   table.t td.wrap:first-child{min-width:150px}
+}
+
+/* ---------- 小口購入・棚卸し（12/25 追加）。色は既存のトークンのみ。影・グラデーション・アイコンなし ---------- */
+.role-bar{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-lg);padding:10px 16px;margin-bottom:12px}
+.role-f{display:flex;align-items:center;gap:8px;min-width:0}
+.role-l{font-size:var(--fs-sm);font-weight:700;color:var(--text);white-space:nowrap}
+.role-seg button{min-width:76px;min-height:40px;font-size:var(--fs)}
+.role-bar select{font-weight:700;min-height:40px;min-width:0}
+.role-n{flex:1 1 220px}
+.ops-note{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r);padding:10px 14px;margin-bottom:12px;font-size:var(--fs-sm);line-height:1.7}
+.ops-note b{display:block}
+.ops-tools{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 12px}
+.ops-alert.bad{border-left:4px solid var(--bad)}
+.btn.big{min-height:48px;padding:10px 18px;font-size:var(--fs-md);font-weight:700}
+em.must{color:var(--bad-ink);font-style:normal;margin-left:2px}
+/* 全店のまとめに出す件数 */
+.ops-sum{display:flex;align-items:stretch;gap:10px 12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 24px;margin-bottom:12px}
+.ops-sum-t{font-size:var(--fs-md);font-weight:700;align-self:center;margin-right:12px}
+.ops-sum-t small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--text-3)}
+.ops-sum-b{display:flex;align-items:baseline;gap:4px 6px;flex:1 1 260px;flex-wrap:wrap;border:1px solid var(--border-2);border-left:4px solid var(--border-2);background:var(--surface);border-radius:var(--r);padding:8px 14px;font-size:var(--fs-sm);font-weight:700;color:var(--text);text-align:left;min-height:48px;min-width:0}
+.ops-sum-b b{font-size:24px;line-height:1.1}
+.ops-sum-b .go{margin-left:auto;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ops-sum-b:hover{border-color:var(--text)}
+.ops-sum-b.bad{border-left-color:var(--bad)} .ops-sum-b.bad:hover{border-left-color:var(--bad)} .ops-sum-b.bad b{color:var(--bad-ink)}
+/* 店・日の状態 */
+.pt-status,.sk-status{border-left:4px solid var(--border-2)}
+.pt-status.s-miss{border-left-color:var(--bad)} .pt-status.s-reg,.pt-status.s-none{border-left-color:var(--accent)}
+.pt-status-h{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.pt-status-d{font-size:var(--fs-lg);line-height:1.4}
+.pt-status-t{margin:8px 0}
+/* 入力フォーム */
+.fm{display:grid;gap:14px}
+.fm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fm label{display:grid;gap:6px;align-content:start;font-size:var(--fs-sm);font-weight:700;min-width:0}
+.fm input[type=text],.fm select,.fm textarea,.fm .datejp,.fm input[type=file]{width:100%;max-width:100%;font-size:16px;padding:9px 10px;font-weight:400;min-height:46px}
+.fm input[type=file]{border:1px solid var(--border-2);border-radius:var(--r);background:var(--surface)}
+.fm .datejp input[type=date]{padding:0;min-height:0}
+.fm label.err input[type=text],.fm label.err select,.fm label.err .datejp,.fm label.err input[type=file]{border:2px solid var(--bad)}
+.fm-act{display:flex;gap:10px;flex-wrap:wrap}
+.fm-act .btn{flex:1 1 220px}
+#ptNoneE{margin-top:8px}
+.pt-prev{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--border-2);border-radius:var(--r);padding:10px;min-height:56px}
+.pt-prev img{width:120px;max-height:180px;object-fit:contain;border:1px solid var(--border-2);background:var(--surface-2);flex:none}
+.pt-prev-t{display:grid;gap:6px;justify-items:start;min-width:0}
+/* 登録済みの明細 */
+.pt-recs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.pt-recs.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));margin-top:0}
+.pt-rec{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:var(--r);padding:8px;min-width:0}
+.pt-thumb{flex:none;width:60px;height:80px;padding:0;border:1px solid var(--border-2);background:var(--surface-2);border-radius:var(--r-sm);overflow:hidden;display:grid;place-items:center}
+.pt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pt-thumb:hover{outline:2px solid var(--accent)}
+.pt-rec-b{display:grid;gap:4px;min-width:0;flex:1}
+.pt-rec-b .xs{overflow-wrap:anywhere}
+.pt-rec-h{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}
+.pt-rec-h b{font-size:var(--fs-md)}
+.pt-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.pt-day{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;border:1px solid var(--border);border-left:4px solid var(--border-2);background:var(--surface);border-radius:var(--r);padding:8px 6px;min-height:64px;font-size:var(--fs-sm);text-align:left;color:var(--text);min-width:0}
+.pt-day:hover{border-color:var(--text)}
+.pt-day.s-miss{border-left-color:var(--bad)}
+.pt-day.on{outline:2px solid var(--accent);outline-offset:-1px;font-weight:700}
+.pt-today{font-size:var(--fs-xs);font-weight:700;color:var(--accent)}
+.pt-miss{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pt-miss li{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.pt-miss li > span{display:flex;gap:4px 6px;flex-wrap:wrap}
+.ops-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ops-stats div{border:1px solid var(--border);border-radius:var(--r);padding:8px 12px;min-width:0}
+.ops-stats span{display:block;font-size:var(--fs-xs);color:var(--text-3)}
+.ops-stats b{font-size:19px;font-variant-numeric:tabular-nums}
+.pt-cats{display:grid;gap:8px}
+.pt-cat{display:grid;grid-template-columns:96px minmax(40px,1fr) 104px 116px;gap:10px;align-items:center;font-size:var(--fs-sm)}
+.pt-cat-n{font-weight:700}
+.pt-cat-bar{display:block;height:14px;background:var(--surface-3);border:1px solid var(--border)}
+.pt-cat-bar i{display:block;height:100%;background:var(--accent)}
+.pt-cat b{text-align:right} .pt-cat .xs{text-align:right;white-space:nowrap}
+/* LINE通知（モック）：文面のプレビュー */
+.line-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px;margin-bottom:14px}
+.line-card{border:1px solid var(--border-2);border-radius:var(--r);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0;background:var(--surface)}
+.line-h{display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;align-items:baseline}
+.line-to{font-size:var(--fs-xs);color:var(--text-3)}
+.line-bubble{background:var(--surface-2);border:1px solid var(--border);border-radius:12px 12px 12px 2px;padding:8px 12px;font-size:var(--fs-sm);line-height:1.6;overflow-wrap:anywhere}
+.line-f{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.line-done{font-size:var(--fs-sm);font-weight:700;color:var(--text);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-sm);padding:4px 8px}
+.line-log{list-style:none;margin:0;padding:0}
+.line-log li{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.line-log li:last-child{border-bottom:0}
+/* 中央に出す確認・拡大表示 */
+.dlg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--surface);border:2px solid var(--text);border-radius:var(--r-lg);z-index:101;display:flex;flex-direction:column}
+.dlg-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border-2)}
+.dlg-h h3{margin:0;font-size:17px}
+.dlg-b{padding:14px 16px;overflow:auto;flex:1;min-height:0}
+.dlg-f{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--border-2);background:var(--surface-2)}
+.dlg-f .btn{flex:1 1 200px}
+.zoom-img{display:block;max-width:100%;max-height:62vh;margin:0 auto;border:1px solid var(--border-2);object-fit:contain}
+.zoom-meta{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:var(--fs-sm)}
+.zoom-memo{flex:1 1 100%}
+.sk-miss{margin:0;padding-left:20px;columns:2;font-size:var(--fs-sm)}
+.sk-miss li{break-inside:avoid} .sk-miss .xs{margin-left:6px}
+/* 棚卸し：品目リストとテンキー */
+.sk-prog{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:10px;font-size:var(--fs-sm)}
+.sk-prog b{font-size:var(--fs-lg)}
+.sk-bar{flex:1 1 140px;max-width:320px;height:12px;border:1px solid var(--border-2);background:var(--surface-3);display:block}
+.sk-bar i{display:block;height:100%;background:var(--accent)}
+.sk-done{margin-top:10px;border:1px solid var(--border-2);border-left:4px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:var(--fs-sm)}
+.sk-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.sk-wrap.done{grid-template-columns:minmax(0,1fr)}
+.card.sk-list{margin-bottom:0}
+.sk-list-h{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--border-2);background:var(--surface-3)}
+.sk-row{display:grid;grid-template-columns:minmax(0,1fr) 108px 116px;gap:2px 12px;align-items:center;padding:10px 16px 10px 12px;border-bottom:1px solid var(--border);border-left:4px solid transparent;cursor:pointer;min-height:60px}
+.sk-row:last-child{border-bottom:0}
+.sk-row:hover{background:var(--surface-2)}
+.sk-row.on{border-left-color:var(--accent);background:var(--surface-2);outline:2px solid var(--accent);outline-offset:-2px}
+.sk-wrap.done .sk-row{cursor:default} .sk-wrap.done .sk-row:hover{background:none}
+.sk-n{display:grid;min-width:0} .sk-n b{font-size:var(--fs-md);overflow-wrap:anywhere}
+.sk-p,.sk-q{display:grid;justify-items:end;text-align:right;min-width:0}
+.sk-p > .tnum{font-size:var(--fs-md)} .sk-q b{font-size:var(--fs-lg)}
+.sk-p small,.sk-q small{font-size:var(--fs-xs);font-weight:400;color:var(--text-3);margin-left:3px}
+.sk-none{font-size:var(--fs-sm);color:var(--text-3);border:1px dashed var(--border-2);border-radius:var(--r-sm);padding:0 8px;line-height:26px;white-space:nowrap}
+.sk-d{grid-column:1 / -1;display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center;font-size:var(--fs-xs);color:var(--text-3)}
+.sk-d.warn{color:var(--text);font-weight:700;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-sm);padding:3px 8px;margin-top:4px}
+.sk-d.warn span:last-child{font-weight:400}
+.sk-pad{position:sticky;top:76px;background:var(--surface);border:2px solid var(--text);border-radius:var(--r-lg);padding:12px;display:grid;gap:10px;min-width:0}
+.sk-pad-h{display:grid;gap:6px;min-width:0}
+.sk-pad-n{display:grid;min-width:0} .sk-pad-n b{font-size:var(--fs-md);overflow-wrap:anywhere}
+.sk-disp{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;border:1px solid var(--border-2);border-radius:var(--r);padding:6px 12px;min-height:56px;background:var(--surface-2);min-width:0}
+.sk-disp .tnum{font-size:32px;font-weight:700;line-height:1.3}
+.sk-disp i{font-style:normal;font-size:var(--fs-md);font-weight:400;color:var(--text-3)}
+.sk-disp small{font-size:var(--fs-sm);color:var(--text-3)}
+.sk-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sk-key{min-height:64px;border:1px solid var(--border-2);background:var(--surface);border-radius:var(--r);font-size:26px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;touch-action:manipulation;padding:0;min-width:0}
+.sk-key:hover{background:var(--surface-3)}
+.sk-key:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sk-key.fn{font-size:var(--fs-md)}
+.sk-nav,.sk-act{display:grid;gap:6px}
+.sk-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sk-act{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--border);padding-top:10px}
+.sk-pad .btn.big{padding:8px 4px;white-space:nowrap;min-width:0;touch-action:manipulation}
+.csv-prev{margin:12px 0 0;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface-2);font-size:14px;line-height:1.6;overflow:auto;white-space:pre;font-family:ui-monospace,Consolas,"Noto Sans Mono CJK JP",monospace;max-width:100%}
+@media (max-width:900px){
+  .sk-wrap{grid-template-columns:minmax(0,1fr) 320px;gap:12px}
+  .sk-pad{top:8px}
+  .sk-row{grid-template-columns:minmax(0,1fr) 100px 104px;gap:2px 8px}
+}
+/* テンキーを横に置けない幅：品目リストの下にテンキーを置き、画面の下端に固定する */
+@media (max-width:760px){
+  .sk-wrap{grid-template-columns:minmax(0,1fr);gap:10px}
+  .sk-pad{top:auto;bottom:0;z-index:15;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:6px}
+  .sk-pad-h{grid-template-columns:minmax(0,1fr) minmax(120px,44%);align-items:center;gap:8px}
+  .sk-disp{min-height:44px;padding:2px 10px} .sk-disp .tnum{font-size:26px}
+  .sk-key{min-height:44px;font-size:22px}
+  .sk-pad .btn.big{min-height:42px;font-size:15px}
+  .sk-act{padding-top:6px}
+}
+@media (max-width:600px){
+  .qnav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qnav button{min-height:38px}
+}
+@media (max-width:520px){
+  .role-bar{padding:10px 12px;gap:8px 12px}
+  .role-f{flex:1 1 100%}
+  .role-f select{flex:1 1 auto}
+  .role-seg{display:flex;flex:1 1 auto} .role-seg button{flex:1 1 0}
+  .ops-sum{padding:12px 14px}
+  .ops-sum-t{flex:1 1 100%;margin-right:0}
+  .fm-two{grid-template-columns:minmax(0,1fr)}
+  .fm-act .btn{flex:1 1 100%}
+  .pt-prev img{width:96px}
+  .pt-miss li{grid-template-columns:minmax(0,1fr)}
+  .ops-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pt-cat{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px}
+  .pt-cat-bar{grid-column:1 / -1;grid-row:2}
+  .sk-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 12px 10px 8px}
+  .sk-n{grid-column:1 / -1}
+  .sk-p,.sk-q{display:flex;gap:6px;align-items:baseline;justify-items:start;text-align:left;flex-wrap:wrap}
+  .sk-list-h{padding:10px 12px}
+  .sk-miss{columns:1}
+  .dlg-f .btn{flex:1 1 100%}
+  /* 日報提出チェックの表：スマホでは1日を1ブロックにして、横スクロールなしで全部見えるようにする */
+  .dr-chk-tbl,.dr-chk-tbl tbody{display:block;width:100%}
+  .dr-chk-tbl thead{display:none}
+  .dr-chk-tbl tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-bottom:1px solid var(--border)}
+  .dr-chk-tbl tr:last-child{border-bottom:0}
+  table.t.dr-chk-tbl td{display:block;position:static;height:auto;padding:0;border:0;white-space:normal;background:none;min-width:0}
+  table.t.dr-chk-tbl td:first-child{flex:1 1 100%;font-weight:700}
+  table.dr-chk-tbl tbody tr:hover td{background:none}
+  .dr-chk-tbl td[data-l]::before{content:attr(data-l) " ";font-size:var(--fs-xs);color:var(--text-3)}
+  .dr-chk-tbl td:empty{display:none}
+  .dr-chk-tbl td.dr-act{margin-left:auto}
 }
 
 /* ---------- 印刷 ---------- */
@@ -1580,6 +1767,7 @@ function viewSummary(){
   h+='<div class="overview"><div class="ov-t">17店の状態<small>'+(P.mode==="day"?"予算比・前年比・人件費率で判定":"予算比・前年比・原価率・人件費率・FL比率で判定")+q("店ごとに、判定に使う指標のうち一番悪いものをその店の状態にします。悪化＝すぐ手を打つ、注意＝様子を見る、正常＝基準内。")+'</small></div>'+
      '<div class="ov-n"><div class="s2">悪化<b>'+cnt[2]+'</b>店</div><div class="s1">注意<b>'+cnt[1]+'</b>店</div><div class="s0">正常<b>'+cnt[0]+'</b>店</div></div>'+
      '<div class="ov-bar" aria-hidden="true">'+order.map(function(r){return '<span class="s'+r.st+'" data-act="goStore" data-v="'+r.s+'" data-tip="'+esc(sname(r.s)+"："+LV[r.st])+'"></span>';}).join("")+'</div></div>';
+  h+=opsSummaryHtml(); /* 小口購入の未登録・棚卸しの未提出（押すと各ページへ） */
   h+=kpiCards(tot,P,-1);
   h+=laborBreakdownCard(tot.m, "全店 人件費の内訳（賃金＋交通費＋法定福利費）");
   // 悪化・注意の店
@@ -1759,10 +1947,10 @@ function submitSection(s){
       chkRows.push('<tr><td class="l tnum">'+K.mdw(j)+'</td><td colspan="3" class="l xs">休業／日報なし</td><td></td></tr>');
     } else {
       var actBtn = (dc.subLv < 2 && dc.noteLv === 1) ? '<button class="btn sm" data-act="drCheckOk" data-v="'+esc(dc.key)+'">確認済にする</button>' : (dc.note === "確認済" ? '<span class="dr-done">済</span>' : '');
-      chkRows.push('<tr><td class="l tnum">'+K.mdw(j)+'</td><td class="l">'+drBadge(dc.subLv, dc.sub)+'</td><td class="l">'+drBadge(dc.photoLv, dc.photo)+'</td><td class="l">'+drBadge(dc.noteLv, dc.note)+'</td><td class="l">'+actBtn+'</td></tr>');
+      chkRows.push('<tr><td class="l tnum">'+K.mdw(j)+'</td><td class="l" data-l="提出">'+drBadge(dc.subLv, dc.sub)+'</td><td class="l" data-l="写真">'+drBadge(dc.photoLv, dc.photo)+'</td><td class="l" data-l="記載欄">'+drBadge(dc.noteLv, dc.note)+'</td><td class="l dr-act">'+actBtn+'</td></tr>');
     }
   }
-  h+='<div class="dr-chk-box"><div class="dr-chk-t">直近7日間の日報提出チェック（写真・記載欄）</div><div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">営業日</th><th class="l">提出</th><th class="l">写真提出</th><th class="l">記載欄</th><th class="l">確認</th></tr></thead><tbody>'+chkRows.join("")+'</tbody></table></div><p class="xs" style="margin:6px 0 0">※ 紙の日報（小口購入の貼付）の運用見直しは経理同席MTG後に決定予定のため、現行の扱いを維持しています。</p></div>';
+  h+='<div class="dr-chk-box"><div class="dr-chk-t">直近7日間の日報提出チェック（写真・記載欄）</div><div class="tbl-wrap"><table class="t compact dr-chk-tbl"><thead><tr><th class="l">営業日</th><th class="l">提出</th><th class="l">写真提出</th><th class="l">記載欄</th><th class="l">確認</th></tr></thead><tbody>'+chkRows.join("")+'</tbody></table></div><p class="xs" style="margin:6px 0 0">※ 紙の日報（小口購入の貼付）の運用見直しは経理同席MTG後に決定予定のため、現行の扱いを維持しています。</p></div>';
   h+='<div class="cal">'+cal+'</div><div class="legend" style="margin-top:10px"><span><i class="o"></i>提出</span><span><i class="r"></i>遅れて提出</span><span><i class="m"></i>未提出</span><span><i class="x"></i>休業</span><span><i class="an"></i>異常あり（下に赤線）</span></div>';
   h+='<p class="xs" style="margin:12px 0 0"><b style="color:var(--text-2)">未提出の日：</b>'+(miss.length? esc(miss.join("、")):"なし")+'</p><p class="xs" style="margin:4px 0 0">営業日の翌朝6時までに出ていなければ未提出、翌日の正午を過ぎたら「遅れ」（仮置き）。休業日・棚卸日は除きます。</p></div>';
   return h;
@@ -2161,6 +2349,810 @@ function updateForecastLive(iso){
   if(trTot) trTot.innerHTML = fcTotalCells(tot, rows.length);
   var chartBox = $("#fcChartBox");
   if(chartBox){ chartBox.innerHTML = fcChartHtml(rows); Chart.bind(chartBox); }
+}
+
+/* ============================================================
+ * 小口購入の登録（レシート写真の登録／「購入なし」の報告）
+ * 役割切替（店長／本部）は棚卸しページと共用。すべて架空データ・外部送信なし。
+ * ============================================================ */
+var KEY_ROLE = "wh_mgmt_role_v1", KEY_PETTY = "wh_mgmt_petty_v1", KEY_PETTY_SIMG = "wh_mgmt_petty_sampleimg_v1", KEY_LINE = "wh_mgmt_line_demo_v1";
+var TODAY_ISO = D.meta.asOf;                 /* 画面上の「今日」 */
+var OPS_START = "2026-11-09";                /* 小口購入の登録を始めた日（サンプル） */
+var OPS_STORES = FC_MODEL_STORES.map(function(s){ return { id: s.id, name: s.name, format: s.format }; });
+var OPS_CLOSED_WD = { POC_YAKINIKU: 3 };     /* 定休日（仮）：焼肉店（POC）は水曜 */
+var PT_CATS = ["食材", "消耗品", "備品", "その他"]; /* 品目区分（仮置き） */
+var PT_IMG_MAX = 1000, PT_IMG_Q = 0.72;      /* 写真の縮小：長辺の上限(px)・JPEG品質 */
+
+/* ---------- 日付（ISO文字列で扱う） ---------- */
+function isoAdd(d, k){ var p = String(d).split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + k)).toISOString().slice(0, 10); }
+function isoWd(d){ var p = String(d).split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); }
+function isoMd(d){ var p = String(d).split("-"); return (+p[1]) + "/" + (+p[2]) + "（" + K.WD[isoWd(d)] + "）"; }
+function isoJp(d){ var p = String(d).split("-"); return (+p[1]) + "月" + (+p[2]) + "日（" + K.WD[isoWd(d)] + "）"; }
+function isoDiff(a, b){ var p = a.split("-"), q2 = b.split("-"); return Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(+q2[0], +q2[1] - 1, +q2[2])) / 86400000); }
+function isIsoDate(d){ return /^\d{4}-\d{2}-\d{2}$/.test(String(d || "")); }
+function nowHm(){ var n = new Date(), h = n.getHours(), m = n.getMinutes(); return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
+function opsStore(id){ for(var i = 0; i < OPS_STORES.length; i++) if(OPS_STORES[i].id === id) return OPS_STORES[i]; return null; }
+function opsName(id){ var s = opsStore(id); return s ? s.name : id; }
+
+/* ---------- 保存（容量オーバーを検知できる形） ---------- */
+function lsSet(k, v){
+  var s = JSON.stringify(v);
+  if(!storageOK){ mem[k] = s; return true; }
+  try{ localStorage.setItem(k, s); return true; }catch(e){ return false; }
+}
+
+/* ---------- 役割切替（店長／本部） ---------- */
+(function(){
+  var r = store.get(KEY_ROLE, null) || {};
+  state.role = r.role === "hq" ? "hq" : "mgr";
+  state.roleStore = opsStore(r.store) ? r.store : OPS_STORES[0].id;
+})();
+function saveRole(){ store.set(KEY_ROLE, { role: state.role, store: state.roleStore }); }
+function roleBar(){
+  var h = '<div class="role-bar" id="roleBar"><div class="role-f"><span class="role-l" id="roleLbl">表示する立場</span>' +
+    '<div class="seg role-seg" role="group" aria-labelledby="roleLbl">' +
+    [["mgr", "店長"], ["hq", "本部"]].map(function(x){ return '<button type="button" class="' + (state.role === x[0] ? "on" : "") + '" data-act="roleSet" data-v="' + x[0] + '" aria-pressed="' + (state.role === x[0]) + '">' + x[1] + '</button>'; }).join("") +
+    '</div></div>';
+  if(state.role === "mgr") h += '<div class="role-f"><label class="role-l" for="roleStore">店舗</label><select id="roleStore">' + optList(OPS_STORES.map(function(s){ return [s.id, s.name]; }), state.roleStore) + '</select></div>';
+  h += '<span class="xs role-n">' + (state.role === "mgr" ? "店長の画面です（自分の店だけ表示）。" : "本部の画面です（3店をまとめて表示）。") + '選んだ立場はこの端末に保存します。</span></div>';
+  return h;
+}
+
+/* ---------- LINE通知（モック）：送信履歴は小口購入・棚卸しで共用 ---------- */
+state.lineLog = store.get(KEY_LINE, []);
+if(!Array.isArray(state.lineLog)) state.lineLog = [];
+function lineSentOf(kind, storeId, target){ return state.lineLog.filter(function(x){ return x.kind === kind && x.store === storeId && x.target === target; }); }
+function lineSend(kind, storeId, target, text){
+  state.lineLog.push({ id: "L" + (state.lineLog.length + 1), kind: kind, store: storeId, target: target, at: TODAY_ISO + " " + nowHm(), text: text });
+  store.set(KEY_LINE, state.lineLog);
+  state.lineFlash = kind + "|" + storeId + "|" + target;
+}
+var LINE_DEMO_MSG = "デモ送信しました（実際には送信しません）";
+/* LINE風の文面プレビュー（装飾アイコンなし）＋「送信（デモ）」 */
+function lineCard(kind, storeId, target, head, text, act){
+  var sent = lineSentOf(kind, storeId, target), key = kind + "|" + storeId + "|" + target, flash = state.lineFlash === key;
+  return '<div class="line-card" data-line="' + esc(key) + '">' +
+    '<div class="line-h"><b>' + esc(opsName(storeId)) + '</b><span class="tnum">' + esc(head) + '</span></div>' +
+    '<div class="line-to">宛先：' + esc(opsName(storeId)) + ' 店長（LINE・デモ）</div>' +
+    '<div class="line-bubble">' + esc(text).replace(/\n/g, "<br>") + '</div>' +
+    '<div class="line-f"><button type="button" class="btn primary" data-act="' + act + '" data-v="' + esc(storeId + "|" + target) + '">' + (sent.length ? "もう一度送信（デモ）" : "送信（デモ）") + '</button>' +
+    (sent.length ? '<span class="tag">送信済み（デモ）' + sent.length + '回・最終 ' + esc(sent[sent.length - 1].at.slice(5).replace("-", "/")) + '</span>' : '<span class="xs">未送信</span>') + '</div>' +
+    (flash ? '<div class="line-done" role="status">' + LINE_DEMO_MSG + '</div>' : '') +
+    '</div>';
+}
+function lineLogHtml(kind, targetLabel){
+  var log = state.lineLog.filter(function(x){ return x.kind === kind; }).slice().reverse();
+  var h = '<div class="card"><div class="card-h"><h2>LINE通知の送信履歴（デモ）</h2><span class="desc">' + log.length + '件。実際には送信していません。この端末にだけ残ります。</span>' + (log.length ? '<span class="right"><button type="button" class="btn sm" data-act="lineLogClear" data-v="' + kind + '">履歴を消す</button></span>' : '') + '</div>';
+  if(!log.length) return h + empty("", "まだ送信していません", "未登録・未提出の店に「送信（デモ）」を押すと、ここに残ります。", true) + '</div>';
+  h += '<ul class="line-log">' + log.map(function(x){ return '<li><span class="tnum">' + esc(x.at.slice(5).replace("-", "/")) + '</span><b>' + esc(opsName(x.store)) + '</b><span>' + esc(targetLabel(x.target)) + '</span><span class="tag">デモ送信</span></li>'; }).join("") + '</ul>';
+  return h + '</div>';
+}
+
+/* ---------- サンプルデータ（架空） ---------- */
+var PT_SAMPLE_END = "2026-12-07";
+/* 未登録にする日（店ごとの登録率に差をつける：約96%・約79%・約66%） */
+var PT_MISS = {
+  POC_YAKINIKU: ["2026-12-06"],
+  MDL_HIRATSUKA: ["2026-11-14", "2026-11-18", "2026-11-22", "2026-11-28", "2026-12-03", "2026-12-07"],
+  MDL_TOSU: ["2026-11-12", "2026-11-15", "2026-11-19", "2026-11-21", "2026-11-24", "2026-11-26", "2026-11-29", "2026-12-02", "2026-12-05", "2026-12-07"]
+};
+var PT_ITEMS = {
+  "食材": ["青ねぎ 2束", "レモン 5個", "大葉 3束", "牛乳 2本", "卵 2パック", "ロックアイス 2袋", "木綿豆腐 4丁", "トマト 6個"],
+  "消耗品": ["食器用洗剤", "ラップ 30cm", "ゴミ袋 45L", "キッチンペーパー", "使い捨て手袋", "レジロール 5巻", "アルコール消毒液"],
+  "備品": ["トング 2本", "LED電球 2個", "延長コード", "計量カップ", "まな板（小）", "温度計"],
+  "その他": ["コインパーキング", "宅配便 送料", "切手・はがき", "コピー代"]
+};
+var PT_SHOPS = {
+  "食材": ["スーパーあおぞらマート", "まるふく青果店", "ひだまりストア"],
+  "消耗品": ["みどりドラッグ", "ひだまりストア", "くらしの店 やまびこ"],
+  "備品": ["くらしの店 やまびこ", "ホームセンターはるかぜ"],
+  "その他": ["こもれびパーキング", "ひだまりストア", "みなと郵便取次所"]
+};
+function pettySampleRec(storeId, d, j, n){
+  var h = fcHash(storeId + "|rec|" + d + "|" + j), r = h % 10;
+  var cat = r < 5 ? "食材" : r < 8 ? "消耗品" : r < 9 ? "備品" : "その他";
+  var list = PT_ITEMS[cat], cnt = cat === "その他" ? 1 : 1 + ((h >>> 4) % 3), items = [], sum = 0, used = {};
+  for(var i = 0; i < cnt; i++){
+    var ix = ((h >>> 8) + i * 3) % list.length; if(used[ix]) continue; used[ix] = 1;
+    var price = 120 + ((h >>> (6 + i * 5)) % 24) * 60 + (i === 0 ? 8 : 0);
+    items.push([list[ix], price]); sum += price;
+  }
+  var shops = PT_SHOPS[cat];
+  return { id: "PS" + ("00" + n).slice(-3), store: storeId, date: d, amount: sum, cat: cat, memo: items.map(function(x){ return x[0]; }).join("、"),
+    sample: true, shop: shops[(h >>> 3) % shops.length], items: items, at: d + " 21:" + ("0" + (10 + h % 45)).slice(-2) };
+}
+function pettySeed(){
+  var recs = [], none = {}, n = 0;
+  OPS_STORES.forEach(function(st){
+    for(var d = OPS_START; d <= PT_SAMPLE_END; d = isoAdd(d, 1)){
+      if(!pettyOpen(st.id, d)) continue;
+      if(PT_MISS[st.id].indexOf(d) >= 0) continue;
+      var h = fcHash(st.id + "|petty|" + d) % 100;
+      if(h < 36){ none[st.id + "|" + d] = { at: d + " 22:05", sample: true }; continue; }
+      var k = h >= 86 ? 2 : 1;
+      for(var j = 0; j < k; j++) recs.push(pettySampleRec(st.id, d, j, ++n));
+    }
+  });
+  return { v: 1, recs: recs, none: none };
+}
+function pettyOpen(storeId, d){ return OPS_CLOSED_WD[storeId] == null || isoWd(d) !== OPS_CLOSED_WD[storeId]; }
+
+state.petty = store.get(KEY_PETTY, null);
+if(!state.petty || !Array.isArray(state.petty.recs) || !state.petty.none){ state.petty = pettySeed(); lsSet(KEY_PETTY, state.petty); }
+state.pettySimg = store.get(KEY_PETTY_SIMG, {}) || {};   /* サンプルのレシート画像（初回に描いて保存） */
+state.pettySimgSave = true;
+state.ptDraft = { date: TODAY_ISO, amount: "", cat: "", memo: "", img: "", editId: null };
+state.ptPeriod = "30"; state.ptMonth = TODAY_ISO.slice(0, 7); state.ptHqStore = "";
+
+function pettySave(){
+  var ok = lsSet(KEY_PETTY, state.petty);
+  if(!ok){ /* 容量が足りないときは、描き直せるサンプル画像の保存をやめて空きを作る */
+    try{ localStorage.removeItem(KEY_PETTY_SIMG); }catch(e){}
+    state.pettySimgSave = false;
+    ok = lsSet(KEY_PETTY, state.petty);
+  }
+  return ok;
+}
+var simgT = null;
+function pettySimgSaveSoon(){
+  if(!state.pettySimgSave) return;
+  clearTimeout(simgT);
+  simgT = setTimeout(function(){ if(!lsSet(KEY_PETTY_SIMG, state.pettySimg)) state.pettySimgSave = false; }, 300);
+}
+
+/* ---------- 架空レシートの画像（canvasで描く。実物の写真は使わない） ---------- */
+function drawSampleReceipt(rec){
+  try{
+    var W = 300, H = 440, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x = c.getContext("2d"); if(!x) return "";
+    var F = '"Noto Sans JP","Yu Gothic UI","Hiragino Sans","Noto Sans CJK JP",Meiryo,sans-serif';
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#8c8c8c"; x.lineWidth = 1; x.strokeRect(0.5, 0.5, W - 1, H - 1);
+    x.fillStyle = "#111111"; x.textBaseline = "alphabetic";
+    x.textAlign = "center"; x.font = "bold 17px " + F; x.fillText(rec.shop || "架空商店", W / 2, 40);
+    x.font = "13px " + F; x.fillText("（架空の店名です）", W / 2, 60);
+    x.font = "bold 14px " + F; x.fillText("領 収 証", W / 2, 88);
+    x.textAlign = "left"; x.font = "13px " + F;
+    var p = rec.date.split("-"); x.fillText(p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日（" + K.WD[isoWd(rec.date)] + "）", 20, 116);
+    function rule(y){ x.save(); x.setLineDash([4, 3]); x.strokeStyle = "#4a4a4a"; x.beginPath(); x.moveTo(20, y + 0.5); x.lineTo(W - 20, y + 0.5); x.stroke(); x.restore(); }
+    rule(128);
+    var y = 154; x.font = "14px " + F;
+    (rec.items || [[rec.memo || rec.cat, rec.amount]]).forEach(function(it){
+      x.textAlign = "left"; x.fillText(String(it[0]), 20, y);
+      x.textAlign = "right"; x.fillText("¥" + Number(it[1]).toLocaleString("ja-JP"), W - 20, y);
+      y += 26;
+    });
+    rule(y - 8); y += 22;
+    x.font = "bold 18px " + F; x.textAlign = "left"; x.fillText("合計", 20, y);
+    x.textAlign = "right"; x.fillText("¥" + Number(rec.amount).toLocaleString("ja-JP"), W - 20, y);
+    y += 24; x.font = "13px " + F; x.textAlign = "left"; x.fillText("（内消費税等を含む）　現金", 20, y);
+    /* 「サンプル」の文字（斜め・グレー） */
+    x.save(); x.translate(W / 2, 300); x.rotate(-0.35); x.textAlign = "center"; x.fillStyle = "#b3b3b3"; x.font = "bold 54px " + F; x.fillText("サンプル", 0, 18); x.restore();
+    x.fillStyle = "#111111"; x.textAlign = "center"; x.font = "bold 14px " + F; x.fillText("サンプル（架空のレシート）", W / 2, H - 38);
+    x.font = "13px " + F; x.fillText("実在の店・取引ではありません", W / 2, H - 18);
+    return c.toDataURL("image/jpeg", 0.6);
+  }catch(e){ return ""; }
+}
+function pettyImgOf(rec){
+  if(rec.img) return rec.img;
+  if(!rec.sample) return "";
+  var u = state.pettySimg[rec.id];
+  if(!u){ u = drawSampleReceipt(rec); if(u){ state.pettySimg[rec.id] = u; pettySimgSaveSoon(); } }
+  return u || "";
+}
+/* 端末で選んだ写真を縮小して data URL にする（外部送信なし） */
+function pettyShrink(file, cb){
+  if(!file || !/^image\//.test(file.type || "")){ cb("", "画像ファイル（写真）を選んでください"); return; }
+  var rd = new FileReader();
+  rd.onerror = function(){ cb("", "写真を読み込めませんでした。もう一度選んでください"); };
+  rd.onload = function(){
+    var im = new Image();
+    im.onerror = function(){ cb("", "この形式の写真は読み込めませんでした（JPEG・PNGで試してください）"); };
+    im.onload = function(){
+      try{
+        var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, k = Math.min(1, PT_IMG_MAX / Math.max(w, h));
+        var c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+        var x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        cb(c.toDataURL("image/jpeg", PT_IMG_Q), "");
+      }catch(e){ cb("", "写真を縮小できませんでした。別の写真で試してください"); }
+    };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+
+/* ---------- 状態の判定 ---------- */
+function pettyRecsOf(storeId, d){ return state.petty.recs.filter(function(r){ return r.store === storeId && r.date === d; }); }
+/* reg＝登録済み／none＝購入なし／closed＝定休日／miss＝未登録 */
+function pettyStatus(storeId, d){
+  if(pettyRecsOf(storeId, d).length) return "reg";
+  if(state.petty.none[storeId + "|" + d]) return "none";
+  if(!pettyOpen(storeId, d)) return "closed";
+  return "miss";
+}
+var PT_ST_LABEL = { reg: "登録済み", none: "購入なし", closed: "定休日", miss: "未登録" };
+function pettyChip(st, lg){ return '<span class="chip ' + (st === "miss" ? "s2" : st === "reg" ? "acc" : "n") + (lg ? " lg" : "") + '">' + PT_ST_LABEL[st] + '</span>'; }
+/* 未登録の店・日（昨日まで。今日の分は締め前なので数えない） */
+function pettyMissing(){
+  var out = [], end = isoAdd(TODAY_ISO, -1);
+  OPS_STORES.forEach(function(st){
+    for(var d = OPS_START; d <= end; d = isoAdd(d, 1)) if(pettyStatus(st.id, d) === "miss") out.push({ store: st.id, date: d });
+  });
+  return out.sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+}
+function pettyMissingCount(){ return pettyMissing().length; }
+/* 期間の集計（a〜b の営業日で、登録済み・購入なし・未登録を数える） */
+function pettyAgg(storeId, a, b){
+  var o = { days: 0, reg: 0, none: 0, miss: 0, missDays: [], amount: 0, count: 0 };
+  for(var d = a; d <= b; d = isoAdd(d, 1)){
+    var st = pettyStatus(storeId, d);
+    if(st === "closed") continue;
+    o.days++; o[st]++;
+    if(st === "miss") o.missDays.push(d);
+  }
+  state.petty.recs.forEach(function(r){ if(r.store === storeId && r.date >= a && r.date <= b){ o.amount += +r.amount || 0; o.count++; } });
+  o.rate = o.days ? (o.reg + o.none) / o.days : null;
+  return o;
+}
+function pettyRange(){
+  var end = isoAdd(TODAY_ISO, -1), a, b, label;
+  if(state.ptPeriod === "7"){ a = isoAdd(end, -6); b = end; label = "直近7日"; }
+  else if(state.ptPeriod === "month"){
+    var ym = state.ptMonth, p = ym.split("-"); a = ym + "-01"; b = new Date(Date.UTC(+p[0], +p[1], 0)).toISOString().slice(0, 10);
+    if(b > end) b = end; label = (+p[0]) + "年" + (+p[1]) + "月";
+  }
+  else { a = isoAdd(end, -29); b = end; label = "直近30日"; }
+  if(a < OPS_START) a = OPS_START;
+  return { a: a, b: b, label: label };
+}
+function pettyLineText(storeId, d){
+  return "【小口購入の登録のお願い】\n" + opsName(storeId) + " 店長さま\n" + isoJp(d) + "分の小口購入がまだ登録されていません。\nレシートの写真を登録するか、購入がなければ「小口購入なし」を押してください。\n（本部より）";
+}
+function rateCls(r){ return r == null ? "" : r < 0.7 ? ' class="c2"' : r < 0.9 ? ' class="c1"' : ""; }
+function ratePct(r){ return r == null ? "—" : K.f1(r * 100) + "%"; }
+
+/* ---------- 画面 ---------- */
+function pettyIntro(){
+  return '<div class="ops-note"><b>小口現金で買ったものは、レシートが必須です。</b>インフォマートを通さずに店で買った分を、ここに登録します。' +
+    'レシートは今までどおり紙に貼って残してください（この画面は写真での控えと、出し忘れの確認用です）。' +
+    '毎日、「レシートを登録」か「今日は小口購入なし」のどちらかを必ず行ってください。</div>';
+}
+function viewPetty(){
+  return roleBar() + pettyIntro() + (state.role === "hq" ? pettyHq() : pettyMgr());
+}
+function pettyMgr(){
+  var sid = state.roleStore, dr = state.ptDraft, d = isIsoDate(dr.date) ? dr.date : TODAY_ISO, st = pettyStatus(sid, d), recs = pettyRecsOf(sid, d);
+  var isToday = d === TODAY_ISO, dayLbl = isToday ? "今日" : "この日", future = d > TODAY_ISO;
+  var sum = recs.reduce(function(a, r){ return a + (+r.amount || 0); }, 0);
+  var h = '';
+  /* その店・日の状態 */
+  h += '<div class="card pt-status s-' + st + '" id="ptStatus" data-status="' + st + '"><div class="pt-status-h"><div><div class="xs">' + esc(opsName(sid)) + '</div><b class="pt-status-d">' + esc(isoJp(d)) + (isToday ? '（今日）' : '') + '</b></div>' + pettyChip(st, true) + '</div>';
+  if(st === "reg") h += '<p class="pt-status-t">レシート ' + recs.length + '件・合計 ' + K.yen(sum) + ' を登録済みです。追加で登録することもできます。</p>';
+  else if(st === "none") h += '<p class="pt-status-t">「小口購入なし」で報告済みです。</p><div class="row"><button type="button" class="btn" data-act="pettyNoneUndo" data-v="' + esc(sid + "|" + d) + '">「購入なし」を取り消す</button><span class="xs">取り消すと未登録に戻ります。買ったものがあった場合は、取り消さずに下からレシートを登録しても構いません。</span></div>';
+  else if(st === "closed") h += '<p class="pt-status-t">定休日のため登録は不要です（買ったものがあれば登録できます）。</p>';
+  else h += '<p class="pt-status-t">' + (future ? "まだ先の日付です。" : dayLbl + "の分はまだ登録されていません。下のどちらかを行ってください。") + '</p>';
+  if(recs.length){
+    h += '<ul class="pt-recs">' + recs.map(function(r){ return pettyRecRow(r, true); }).join("") + '</ul>';
+  }
+  h += '</div>';
+
+  /* (a) レシートを登録 */
+  var editing = dr.editId ? state.petty.recs.filter(function(r){ return r.id === dr.editId; })[0] : null;
+  h += '<div class="card" id="ptFormCard"><div class="card-h"><h2>' + (editing ? "登録した内容を直す" : "レシートの写真を登録する") + '</h2><span class="desc">1日に何件でも登録できます。<em class="must">*</em> は必須です。</span></div>';
+  h += '<div class="fm" id="ptForm">' +
+    '<div class="fm-two"><label><span>日付<em class="must">*</em></span>' + dateField("ptDate", d, 'max="' + TODAY_ISO + '" aria-label="日付（押すとカレンダーが開きます）"') + '<span class="ferr" id="ptDateE" role="alert"></span></label>' +
+    '<label><span>店舗<em class="must">*</em></span><select id="ptStore">' + optList(OPS_STORES.map(function(s){ return [s.id, s.name]; }), sid) + '</select><span class="ferr" id="ptStoreE" role="alert"></span></label></div>' +
+    '<div class="fm-two"><label><span>金額（税込・円）<em class="must">*</em></span><input type="text" inputmode="numeric" autocomplete="off" id="ptAmount" value="' + esc(dr.amount) + '" placeholder="例：1280"><span class="ferr" id="ptAmountE" role="alert"></span></label>' +
+    '<label><span>品目区分（仮置き）<em class="must">*</em></span><select id="ptCat">' + optList(PT_CATS, dr.cat, true, "選んでください") + '</select><span class="ferr" id="ptCatE" role="alert"></span></label></div>' +
+    '<label><span>レシートの写真<em class="must">*</em></span><input type="file" accept="image/*" id="ptFile"><span class="dfmt">押すと、端末のカメラで撮るか、保存してある写真から選べます。写真は縮小してこの端末にだけ保存します（外部には送りません）。</span><span class="ferr" id="ptFileE" role="alert"></span></label>' +
+    '<div class="pt-prev" id="ptPrev">' + pettyPrevHtml(dr.img) + '</div>' +
+    '<label><span>メモ（買ったもの・理由など）</span><textarea id="ptMemo" rows="2" placeholder="例：青ねぎが足りず近くのスーパーで購入">' + esc(dr.memo) + '</textarea></label>' +
+    '<div class="fm-act"><button type="button" class="btn primary big" data-act="pettyAdd">' + (editing ? "この内容で直す" : "この内容で登録する") + '</button>' +
+    (editing ? '<button type="button" class="btn big" data-act="pettyEditCancel">直すのをやめる</button>' : '') + '</div></div></div>';
+
+  /* (b) 購入なし */
+  h += '<div class="card" id="ptNoneCard"><div class="card-h"><h2>買ったものがない日</h2><span class="desc">小口現金を使わなかった日は、こちらを押してください。</span></div>' +
+    '<div class="fm-act"><button type="button" class="btn big" data-act="pettyNone" data-v="' + esc(sid + "|" + d) + '"' + (st === "none" || future ? " disabled" : "") + '>' + (isToday ? "今日は小口購入なし" : isoMd(d) + "は小口購入なし") + '</button></div>' +
+    '<span class="ferr" id="ptNoneE" role="alert"></span>' +
+    (st === "none" ? '<p class="xs">報告済みです。取り消しは上の「購入なしを取り消す」から。</p>' : st === "reg" ? '<p class="xs">この日はレシートを登録済みです。「購入なし」にする場合は、先に登録を取り消してください。</p>' : '') + '</div>';
+
+  /* 直近14日の状況 */
+  h += '<div class="card"><div class="card-h"><h2>直近14日の登録状況</h2><span class="desc">日を押すと、その日の登録・やり直しができます。</span></div><div class="pt-days">';
+  for(var i = 0; i < 14; i++){
+    var dd = isoAdd(TODAY_ISO, -i); if(dd < OPS_START) break;
+    var s2 = pettyStatus(sid, dd);
+    h += '<button type="button" class="pt-day s-' + s2 + (dd === d ? " on" : "") + '" data-act="pettyPickDate" data-v="' + dd + '" data-status="' + s2 + '">' + (dd === TODAY_ISO ? '<span class="pt-today">今日</span>' : '') + '<span class="tnum">' + isoMd(dd) + '</span>' + (dd === TODAY_ISO && s2 === "miss" ? '<span class="chip s1">未登録</span>' : pettyChip(s2)) + '</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+function pettyPrevHtml(img){
+  return img ? '<img src="' + esc(img) + '" alt="選んだレシート写真のプレビュー"><div class="pt-prev-t"><b>この写真を登録します</b><span class="xs">選び直すときは、上の欄でもう一度写真を選んでください。</span><button type="button" class="btn sm" data-act="pettyImgClear">写真を外す</button></div>'
+    : '<span class="xs">写真を選ぶと、ここにプレビューが出ます。</span>';
+}
+function pettyRecRow(r, editable){
+  var img = pettyImgOf(r);
+  return '<li class="pt-rec" data-rec="' + esc(r.id) + '">' +
+    '<button type="button" class="pt-thumb" data-act="pettyZoom" data-v="' + esc(r.id) + '" aria-label="レシート写真を拡大">' + (img ? '<img src="' + esc(img) + '" alt="レシート写真" loading="lazy">' : '<span class="xs">写真なし</span>') + '</button>' +
+    '<div class="pt-rec-b"><div class="pt-rec-h"><b class="tnum">' + K.yen(r.amount) + '</b><span class="tag">' + esc(r.cat) + '</span>' + (r.sample ? '<span class="tag">サンプル</span>' : '') + '</div>' +
+    '<div class="xs">' + (editable ? '' : esc(isoMd(r.date)) + '・' + esc(opsName(r.store)) + (r.memo ? '・' : '')) + esc(r.memo || (editable ? "メモなし" : "")) + '</div>' +
+    (editable ? '<div class="row"><button type="button" class="btn sm" data-act="pettyEdit" data-v="' + esc(r.id) + '">直す</button><button type="button" class="btn sm danger" data-act="pettyDel" data-v="' + esc(r.id) + '">登録を取り消す</button></div>' : '') +
+    '</div></li>';
+}
+function pettyHq(){
+  var R = pettyRange(), miss = pettyMissing(), h = '';
+  /* 未登録アラート */
+  h += '<div class="card ops-alert' + (miss.length ? " bad" : "") + '" id="ptAlerts"><div class="card-h"><h2>未登録のアラート</h2>' + (miss.length ? '<span class="chip s2">未登録 ' + miss.length + '件</span>' : '<span class="chip n">未登録なし</span>') +
+    '<span class="desc">' + esc(isoMd(OPS_START)) + '〜昨日（' + esc(isoMd(isoAdd(TODAY_ISO, -1))) + '）で、レシート登録も「購入なし」もない店・日です。</span></div>';
+  if(!miss.length) h += '<div class="good-state"><div><b>未登録の店・日はありません。</b><div class="xs">3店とも、毎日の登録または「購入なし」の報告が済んでいます。</div></div></div>';
+  else {
+    h += '<p class="xs" style="margin:0 0 10px">店長へのLINE通知は試作のため、文面の確認と「送信（デモ）」だけです（実際には送信しません）。</p>';
+    OPS_STORES.forEach(function(st){
+      var ms = miss.filter(function(m){ return m.store === st.id; }); if(!ms.length) return;
+      h += '<div class="sec-t">' + esc(st.name) + '<span class="chip s2">' + ms.length + '件</span><span class="line"></span></div><div class="line-list">' +
+        ms.map(function(m){ return lineCard("petty", m.store, m.date, isoMd(m.date) + "・" + isoDiff(TODAY_ISO, m.date) + "日前", pettyLineText(m.store, m.date), "pettyLine"); }).join("") + '</div>';
+    });
+  }
+  h += '</div>';
+
+  /* 期間の切り替え */
+  var months = []; for(var ym = TODAY_ISO.slice(0, 7); ym >= OPS_START.slice(0, 7); ym = isoAdd(ym + "-01", -1).slice(0, 7)) months.push([ym, (+ym.slice(0, 4)) + "年" + (+ym.slice(5, 7)) + "月"]);
+  h += '<div class="ops-tools" id="ptTools"><span class="role-l" id="ptPeriodLbl">集計する期間</span><div class="seg" role="group" aria-labelledby="ptPeriodLbl">' +
+    [["7", "直近7日"], ["30", "直近30日"], ["month", "月"]].map(function(x){ return '<button type="button" class="' + (state.ptPeriod === x[0] ? "on" : "") + '" data-act="pettyPeriod" data-v="' + x[0] + '" aria-pressed="' + (state.ptPeriod === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div>' +
+    (state.ptPeriod === "month" ? '<select id="ptMonth" aria-label="月を選ぶ">' + optList(months, state.ptMonth) + '</select>' : '') +
+    '<span class="xs tnum">' + esc(R.label) + '：' + esc(isoMd(R.a)) + '〜' + esc(isoMd(R.b)) + '（登録開始 ' + esc(isoMd(OPS_START)) + '、今日の分は含めません）</span></div>';
+
+  /* 店ごとの登録率 */
+  var aggs = OPS_STORES.map(function(st){ return { st: st, g: pettyAgg(st.id, R.a, R.b) }; });
+  var T = aggs.reduce(function(a, x){ a.days += x.g.days; a.reg += x.g.reg; a.none += x.g.none; a.miss += x.g.miss; a.amount += x.g.amount; a.count += x.g.count; return a; }, { days: 0, reg: 0, none: 0, miss: 0, amount: 0, count: 0 });
+  T.rate = T.days ? (T.reg + T.none) / T.days : null;
+  h += '<div class="card" id="ptRates"><div class="card-h"><h2>店ごとの登録率</h2><span class="desc">登録率＝（レシート登録の日＋「購入なし」の日）÷ 営業日。90%未満は注意、70%未満は警告の色（仮置き）。</span></div>' +
+    '<div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">店</th><th>登録率</th><th>営業日</th><th>レシート登録</th><th>購入なし</th><th>未登録</th><th>件数</th><th>合計金額</th></tr></thead><tbody>' +
+    aggs.map(function(x){ var g = x.g; return '<tr data-store="' + x.st.id + '"><td class="l"><b>' + esc(x.st.name) + '</b></td><td' + rateCls(g.rate) + ' data-rate="' + (g.rate == null ? "" : (g.rate * 100).toFixed(1)) + '">' + ratePct(g.rate) + '</td><td>' + g.days + '日</td><td>' + g.reg + '日</td><td>' + g.none + '日</td><td' + (g.miss ? ' class="c2"' : '') + '>' + g.miss + '日</td><td>' + g.count + '件</td><td>' + K.yen(g.amount) + '</td></tr>'; }).join("") +
+    '<tr class="total"><td class="l">3店合計</td><td>' + ratePct(T.rate) + '</td><td>' + T.days + '日</td><td>' + T.reg + '日</td><td>' + T.none + '日</td><td>' + T.miss + '日</td><td>' + T.count + '件</td><td>' + K.yen(T.amount) + '</td></tr></tbody></table></div>';
+  /* 未登録の日の一覧（期間内） */
+  h += '<div class="sec-t" style="margin-top:18px">未登録の日（' + esc(R.label) + '）<span class="line"></span></div><ul class="pt-miss">' +
+    aggs.map(function(x){ return '<li><b>' + esc(x.st.name) + '</b><span>' + (x.g.missDays.length ? x.g.missDays.map(function(d){ return '<span class="tag rep tnum">' + isoMd(d) + '</span>'; }).join(" ") : '<span class="xs">未登録の日はありません</span>') + '</span></li>'; }).join("") + '</ul></div>';
+
+  /* 合計金額と区分別集計 */
+  var fs = state.ptHqStore, list = state.petty.recs.filter(function(r){ return r.date >= R.a && r.date <= R.b && (!fs || r.store === fs); })
+    .sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : (a.store < b.store ? -1 : 1); });
+  var total = list.reduce(function(a, r){ return a + (+r.amount || 0); }, 0);
+  var byCat = PT_CATS.map(function(c){ var rs = list.filter(function(r){ return r.cat === c; }); return { c: c, n: rs.length, amt: rs.reduce(function(a, r){ return a + (+r.amount || 0); }, 0) }; });
+  var other = list.filter(function(r){ return PT_CATS.indexOf(r.cat) < 0; });
+  if(other.length) byCat.push({ c: "（区分なし）", n: other.length, amt: other.reduce(function(a, r){ return a + (+r.amount || 0); }, 0) });
+  var mx = Math.max.apply(null, byCat.map(function(x){ return x.amt; }).concat([1]));
+  h += '<div class="card" id="ptSum"><div class="card-h"><h2>合計金額と区分別の集計</h2><span class="desc">' + esc(R.label) + '・' + (fs ? esc(opsName(fs)) : "3店合計") + '</span>' +
+    '<span class="right"><select id="ptHqStore" aria-label="店で絞り込む">' + optList(OPS_STORES.map(function(s){ return [s.id, s.name]; }), fs, true, "3店すべて") + '</select></span></div>' +
+    '<div class="ops-stats"><div><span>合計金額</span><b id="ptTotal">' + K.yen(total) + '</b></div><div><span>登録件数</span><b>' + list.length + '件</b></div><div><span>1件あたり</span><b>' + (list.length ? K.yen(total / list.length) : "—") + '</b></div></div>' +
+    '<div class="pt-cats">' + byCat.map(function(x){ return '<div class="pt-cat"><span class="pt-cat-n">' + esc(x.c) + '</span><span class="pt-cat-bar"><i style="width:' + (x.amt / mx * 100).toFixed(1) + '%"></i></span><b class="tnum">' + K.yen(x.amt) + '</b><span class="xs tnum">' + x.n + '件・' + (total ? K.f1(x.amt / total * 100) : "0.0") + '%</span></div>'; }).join("") + '</div>' +
+    '<p class="xs" style="margin:10px 0 0">品目区分（食材・消耗品・備品・その他）は仮置きです。経理の勘定科目に合わせて決め直します。</p></div>';
+
+  /* 登録済み明細 */
+  h += '<div class="card" id="ptList"><div class="card-h"><h2>登録済みの明細</h2><span class="desc">' + list.length + '件。写真を押すと大きく表示します。</span></div>';
+  h += list.length ? '<ul class="pt-recs grid">' + list.map(function(r){ return pettyRecRow(r, false); }).join("") + '</ul>' : empty("", "この期間に登録されたレシートはありません", "", true);
+  h += '</div>';
+  h += lineLogHtml("petty", function(t){ return isoMd(t) + "分の未登録"; });
+  h += '<p class="xs">画面の店名・金額・レシートはすべて架空のサンプルです。<button type="button" class="btn sm" data-act="pettyReset">小口購入のデータを最初のサンプルに戻す</button></p>';
+  return h;
+}
+function pettyZoom(id){
+  var r = state.petty.recs.filter(function(x){ return x.id === id; })[0]; if(!r) return;
+  var img = pettyImgOf(r);
+  var h = '<div id="modalBg"><div class="drawer-bg" data-act="modalClose"></div><div class="dlg img-dlg" role="dialog" aria-modal="true" aria-label="レシート写真の拡大表示">' +
+    '<div class="dlg-h"><h3>レシート写真</h3><span class="grow"></span><button type="button" class="btn" data-act="modalClose">閉じる</button></div>' +
+    '<div class="dlg-b">' + (img ? '<img class="zoom-img" src="' + esc(img) + '" alt="レシート写真（拡大）">' : '<p>写真がありません。</p>') +
+    '<div class="zoom-meta"><span class="tnum">' + esc(isoJp(r.date)) + '</span><span>' + esc(opsName(r.store)) + '</span><span class="tag">' + esc(r.cat) + '</span><b class="tnum">' + K.yen(r.amount) + '</b>' + (r.memo ? '<span class="zoom-memo">' + esc(r.memo) + '</span>' : '') + (r.sample ? '<span class="xs">架空のレシート（サンプル）です。</span>' : '') + '</div></div></div></div>';
+  closeModal();
+  document.body.insertAdjacentHTML("beforeend", h);
+  var b = $("#modalBg .btn"); if(b) b.focus();
+}
+
+/* ---------- 操作 ---------- */
+function ptParseAmount(v){
+  var s = String(v == null ? "" : v).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[¥￥円,，\s]/g, "");
+  if(!/^\d+$/.test(s)) return null;
+  var n = parseInt(s, 10); return n > 0 ? n : null;
+}
+function ptSyncDraft(){
+  var a = $("#ptAmount"), c = $("#ptCat"), m = $("#ptMemo"), d = $("#ptDate");
+  if(a) state.ptDraft.amount = a.value; if(c) state.ptDraft.cat = c.value; if(m) state.ptDraft.memo = m.value; if(d && d.value) state.ptDraft.date = d.value;
+}
+function ptResetDraft(keepDate){ state.ptDraft = { date: keepDate || TODAY_ISO, amount: "", cat: "", memo: "", img: "", editId: null }; }
+function pettyAdd(){
+  ptSyncDraft();
+  var dr = state.ptDraft, dEl = $("#ptDate"), sEl = $("#ptStore"), d = dEl ? dEl.value : dr.date, sid = sEl ? sEl.value : state.roleStore, amt = ptParseAmount(dr.amount), first = null;
+  function chk(id, msg){ fieldErr(id, msg); if(msg && !first) first = id; }
+  chk("ptDate", !isIsoDate(d) ? "日付を選んでください" : d > TODAY_ISO ? "未来の日付は登録できません" : "");
+  chk("ptStore", opsStore(sid) ? "" : "店舗を選んでください");
+  chk("ptAmount", String(dr.amount).trim() === "" ? "金額を入力してください" : amt == null ? "金額は1円以上の数字で入力してください（例：1280）" : amt > 1000000 ? "金額が大きすぎます。けた数を確認してください" : "");
+  chk("ptCat", dr.cat ? "" : "品目区分を選んでください");
+  chk("ptFile", dr.img ? "" : "レシートの写真を選んでください（小口現金はレシートが必須です）");
+  if(first){ var f = $("#" + first); if(f && f.focus) f.focus(); return false; }
+  var rec;
+  if(dr.editId){
+    rec = state.petty.recs.filter(function(r){ return r.id === dr.editId; })[0];
+    if(rec){ rec.date = d; rec.store = sid; rec.amount = amt; rec.cat = dr.cat; rec.memo = String(dr.memo || "").trim(); if(dr.img !== pettyImgOf(rec) || !rec.sample){ rec.img = dr.img; } rec.updated = TODAY_ISO + " " + nowHm(); }
+  }
+  if(!rec){
+    var mx = 0; state.petty.recs.forEach(function(r){ var n = +String(r.id).replace(/\D/g, ""); if(r.id.charAt(1) === "U" && n > mx) mx = n; });
+    rec = { id: "PU" + ("00" + (mx + 1)).slice(-3), store: sid, date: d, amount: amt, cat: dr.cat, memo: String(dr.memo || "").trim(), img: dr.img, at: TODAY_ISO + " " + nowHm() };
+    state.petty.recs.push(rec);
+  }
+  delete state.petty.none[sid + "|" + d];   /* 「購入なし」にしていた日は、登録に置き換える */
+  var ok = pettySave(), wasEdit = !!dr.editId;
+  ptResetDraft(d);
+  render(true);
+  toast(ok ? (wasEdit ? "直した内容で保存しました" : "レシートを登録しました") : "登録しましたが、この端末の保存容量がいっぱいです。画面を閉じると消えるため、古い写真を取り消して空きを作ってください");
+  return true;
+}
+function pettyNone(storeId, d){
+  if(d > TODAY_ISO) return;
+  if(pettyRecsOf(storeId, d).length){ var e = $("#ptNoneE"); if(e){ e.textContent = "この日はレシートを登録済みです。「購入なし」にするには、先に登録を取り消してください。"; e.classList.add("on"); } return; }
+  state.petty.none[storeId + "|" + d] = { at: TODAY_ISO + " " + nowHm() };
+  pettySave(); render(true); toast(isoMd(d) + "を「小口購入なし」で報告しました");
+}
+
+/* ---------- ダッシュボード（全店のまとめ）に出す件数 ---------- */
+function opsSummaryHtml(){
+  var pm = pettyMissingCount(), sm = stockPendingCount();
+  return '<div class="ops-sum" id="opsSum"><div class="ops-sum-t">店からの登録・提出<small>小口購入・棚卸し（対象3店）</small></div>' +
+    '<button type="button" class="ops-sum-b' + (pm ? " bad" : "") + '" data-act="goPetty" id="sumPettyMiss"><span>小口購入　未登録</span><b class="tnum">' + pm + '</b><span>件</span><span class="go">小口購入ページへ</span></button>' +
+    '<button type="button" class="ops-sum-b' + (sm ? " bad" : "") + '" data-act="goStock" id="sumStockPending"><span>棚卸し　未提出</span><b class="tnum">' + sm + '</b><span>件</span><span class="go">棚卸しページへ</span></button></div>';
+}
+
+/* ============================================================
+ * 棚卸しの入力（店長：テンキーで数量入力／本部：入力状況・明細・取込用CSVのモック）
+ * 役割切替（店長／本部）と LINE通知モックは 26_petty.js と共用。すべて架空データ。
+ * ============================================================ */
+var KEY_STOCK = "wh_mgmt_stock_v1";
+var STOCK_DATES = [["2026-11-30", "11月末"], ["2026-12-31", "12月末"]];
+var STOCK_DIFF = 0.5;   /* 前回比がこの割合以上違えば注意（仮置き：50%） */
+var STOCK_CSV_NOTE = "項目は仮置き（インフォマートの取込仕様は未確認）";
+/* 品目（架空）：[品目コード, 品目名, 単位] */
+var STOCK_ITEMS = {
+  yk: [
+    ["YK-101", "牛カルビ", "kg"], ["YK-102", "牛ロース", "kg"], ["YK-103", "牛ハラミ", "kg"], ["YK-104", "牛タン", "kg"],
+    ["YK-105", "豚バラ", "kg"], ["YK-106", "鶏もも", "kg"], ["YK-107", "牛もつ（小腸）", "kg"], ["YK-108", "ホルモンミックス", "kg"],
+    ["YK-201", "キャベツ", "玉"], ["YK-202", "ニラ", "束"], ["YK-203", "もやし", "袋"], ["YK-204", "にんにく", "kg"], ["YK-205", "キムチ", "kg"],
+    ["YK-301", "焼肉のたれ", "L"], ["YK-302", "もつ鍋スープ（醤油）", "L"], ["YK-303", "ごま油", "L"], ["YK-304", "ちゃんぽん麺", "玉"],
+    ["YK-401", "米", "kg"], ["YK-501", "生ビール樽（20L）", "樽"], ["YK-502", "焼酎（一升瓶）", "本"]
+  ],
+  hb: [
+    ["HB-101", "合挽きミンチ", "kg"], ["HB-102", "牛ミンチ", "kg"], ["HB-103", "ハンバーグパティ（成形済）", "個"], ["HB-104", "ベーコン", "kg"], ["HB-105", "鶏もも", "kg"],
+    ["HB-201", "玉ねぎ", "kg"], ["HB-202", "じゃがいも", "kg"], ["HB-203", "にんじん", "kg"], ["HB-204", "レタス", "玉"], ["HB-205", "卵", "個"],
+    ["HB-301", "パン粉", "kg"], ["HB-302", "牛乳", "L"], ["HB-303", "デミグラスソース", "L"], ["HB-304", "和風おろしソース", "L"], ["HB-305", "スライスチーズ", "枚"],
+    ["HB-306", "フライドポテト（冷凍）", "kg"], ["HB-401", "米", "kg"], ["HB-402", "サラダ油", "L"]
+  ]
+};
+var STOCK_LIST_OF = { POC_YAKINIKU: "yk", MDL_HIRATSUKA: "hb", MDL_TOSU: "hb" };
+function stockItems(storeId){ return STOCK_ITEMS[STOCK_LIST_OF[storeId] || "hb"]; }
+function stockDateLabel(d){ for(var i = 0; i < STOCK_DATES.length; i++) if(STOCK_DATES[i][0] === d) return STOCK_DATES[i][1]; return d; }
+function stockDateFull(d){ var p = d.split("-"); return stockDateLabel(d) + "（" + (+p[0]) + "年" + (+p[1]) + "月" + (+p[2]) + "日）"; }
+
+/* ---------- サンプル（架空）：11月末は3店とも提出済み。12月末は 提出済み・入力中・未着手 ---------- */
+function stockSeed(){
+  function sheet(storeId, vals, status, at){
+    var q2 = {}, items = stockItems(storeId);
+    vals.forEach(function(v, i){ if(v != null && items[i]) q2[items[i][0]] = String(v); });
+    var s = { status: status, qty: q2, sample: true };
+    if(status === "done") s.submittedAt = at; else s.savedAt = at;
+    return s;
+  }
+  var S = {};
+  S["2026-11-30|POC_YAKINIKU"] = sheet("POC_YAKINIKU", [18.5, 12, 9.5, 6.2, 8, 7.5, 14, 5.5, 16, 24, 30, 2.5, 6, 18, 22, 5.4, 60, 45, 4, 9], "done", "2026-11-30 23:40");
+  S["2026-11-30|MDL_HIRATSUKA"] = sheet("MDL_HIRATSUKA", [32, 14.5, 240, 4.2, 9, 38, 26, 8, 14, 180, 6.5, 12, 24, 10.5, 300, 18, 60, 16], "done", "2026-11-30 22:55");
+  S["2026-11-30|MDL_TOSU"] = sheet("MDL_TOSU", [28, 12, 200, 3.8, 7.5, 34, 22, 7, 12, 150, 5.5, 10, 20, 9, 260, 15, 50, 14], "done", "2026-12-01 09:20");
+  S["2026-12-31|MDL_HIRATSUKA"] = sheet("MDL_HIRATSUKA", [30, 15, 220, 4, 8.5, 40, 24, 7.5, 12, 200, 6, 11, 25.5, 4, 280, 36, 55, 15], "done", "サンプル");
+  S["2026-12-31|POC_YAKINIKU"] = sheet("POC_YAKINIKU", [17, 11.5, 10, 5.8, 7.5, 8, 30, 6, 15, 22, 28], "draft", "サンプル");
+  /* 鳥栖店（モデル店）の12月末は未着手（シートなし） */
+  return { v: 1, sheets: S };
+}
+state.stock = store.get(KEY_STOCK, null);
+if(!state.stock || !state.stock.sheets){ state.stock = stockSeed(); store.set(KEY_STOCK, state.stock); }
+state.stockDate = "2026-12-31"; state.stockSel = null; state.stockFresh = true; state.stockDetail = null;
+function stockPersist(){ store.set(KEY_STOCK, state.stock); }
+
+/* ---------- 状態 ---------- */
+function stockSheet(d, storeId){ return state.stock.sheets[d + "|" + storeId] || null; }
+function stockSheetEnsure(d, storeId){ var k = d + "|" + storeId; if(!state.stock.sheets[k]) state.stock.sheets[k] = { status: "draft", qty: {} }; return state.stock.sheets[k]; }
+/* none＝未着手／draft＝入力中／done＝提出済み */
+function stockStatus(d, storeId){ var s = stockSheet(d, storeId); return !s ? "none" : s.status === "done" ? "done" : "draft"; }
+var STOCK_ST_LABEL = { none: "未着手", draft: "入力中", done: "提出済み" };
+function stockChip(st, lg){ return '<span class="chip ' + (st === "none" ? "s2" : st === "draft" ? "s1" : "acc") + (lg ? " lg" : "") + '">' + STOCK_ST_LABEL[st] + '</span>'; }
+function stockNum(v){ if(v == null || v === "") return null; var n = parseFloat(v); return isFinite(n) ? n : null; }
+function stockNorm(v){ var n = stockNum(v); return n == null ? "" : String(Math.round(n * 100) / 100); }
+function stockFilled(d, storeId){ var s = stockSheet(d, storeId), n = 0; if(s) stockItems(storeId).forEach(function(it){ if(stockNum(s.qty[it[0]]) != null) n++; }); return n; }
+function stockMissingItems(d, storeId){ var s = stockSheet(d, storeId); return stockItems(storeId).filter(function(it){ return !s || stockNum(s.qty[it[0]]) == null; }); }
+function stockPrevDate(d){ for(var i = 1; i < STOCK_DATES.length; i++) if(STOCK_DATES[i][0] === d) return STOCK_DATES[i - 1][0]; return null; }
+function stockPrevQty(d, storeId, code){ var pd = stockPrevDate(d), s = pd ? stockSheet(pd, storeId) : null; return s ? stockNum(s.qty[code]) : null; }
+/* 前回比：{txt, warn} */
+function stockDiff(cur, prev){
+  if(cur == null || prev == null) return null;
+  if(prev === 0) return { txt: cur === 0 ? "前回と同じ" : "前回は0", warn: cur !== 0 };
+  var r = cur / prev - 1, p = Math.round(r * 100);
+  return { txt: "前回比 " + (p > 0 ? "+" : "") + p + "%", warn: Math.abs(r) >= STOCK_DIFF - 1e-9 };
+}
+function stockFmt(n){ return n == null ? "—" : String(Math.round(n * 100) / 100); }
+function stockPendingList(d){ return OPS_STORES.filter(function(st){ return stockStatus(d, st.id) !== "done"; }); }
+function stockPendingCount(){ var n = 0; STOCK_DATES.forEach(function(x){ n += stockPendingList(x[0]).length; }); return n; }
+function stockLineText(storeId, d){
+  var st = stockStatus(d, storeId), n = stockItems(storeId).length;
+  return "【棚卸しの提出のお願い】\n" + opsName(storeId) + " 店長さま\n" + stockDateFull(d) + "の棚卸しが" + (st === "draft" ? "入力の途中です（" + stockFilled(d, storeId) + "/" + n + "品目）。" : "まだ始まっていません（未着手）。") + "\n入力のうえ「提出」まで行ってください。\n（本部より）";
+}
+
+/* ---------- 画面 ---------- */
+function stockDateSeg(){
+  return '<div class="ops-tools" id="skTools"><span class="role-l" id="skDateLbl">棚卸し日</span><div class="seg" role="group" aria-labelledby="skDateLbl">' +
+    STOCK_DATES.map(function(x){ return '<button type="button" class="' + (state.stockDate === x[0] ? "on" : "") + '" data-act="stockDate" data-v="' + x[0] + '" aria-pressed="' + (state.stockDate === x[0]) + '">' + x[1] + '</button>'; }).join("") +
+    '</div><span class="xs tnum">' + esc(stockDateFull(state.stockDate)) + '</span></div>';
+}
+function viewStock(){
+  return roleBar() + '<div class="ops-note"><b>月末の棚卸しを、紙ではなくこの画面で入力します。</b>品目を押して選び、画面のテンキーで数量を入れてください（小数も入力できます）。品目・数量はすべて架空のサンプルです。</div>' +
+    stockDateSeg() + (state.role === "hq" ? stockHq() : stockMgr());
+}
+function stockMgr(){
+  var sid = state.roleStore, d = state.stockDate, items = stockItems(sid), sh = stockSheet(d, sid), st = stockStatus(d, sid), done = st === "done";
+  var filled = stockFilled(d, sid), N = items.length, hasPrev = !!stockPrevDate(d);
+  /* 選んでいる品目（なければ、最初の未入力） */
+  var sel = null; items.forEach(function(it){ if(it[0] === state.stockSel) sel = it; });
+  if(!sel){ sel = stockMissingItems(d, sid)[0] || items[0]; state.stockSel = sel[0]; state.stockFresh = true; }
+  var warnN = 0;
+  var rows = items.map(function(it){
+    var cur = sh ? sh.qty[it[0]] : null, cn = stockNum(cur), pv = stockPrevQty(d, sid, it[0]), df = stockDiff(cn, pv), on = !done && it[0] === sel[0];
+    if(df && df.warn) warnN++;
+    return '<div role="button" tabindex="0" class="sk-row' + (on ? " on" : "") + (df && df.warn ? " warn" : "") + (cn == null ? " empty-q" : "") + '" data-act="stockPick" data-v="' + it[0] + '" data-code="' + it[0] + '"' + (on ? ' aria-current="true"' : '') + '>' +
+      '<div class="sk-n"><b>' + esc(it[1]) + '</b><span class="xs tnum">' + it[0] + '・単位 ' + esc(it[2]) + '</span></div>' +
+      '<div class="sk-p"><span class="xs">前回（' + (hasPrev ? stockDateLabel(stockPrevDate(d)) : "なし") + '）</span><span class="tnum">' + stockFmt(pv) + (pv != null ? '<small>' + esc(it[2]) + '</small>' : '') + '</span></div>' +
+      '<div class="sk-q"><span class="xs">今回</span>' + (cur != null && cur !== "" ? '<b class="tnum" data-qty="' + it[0] + '">' + esc(cur) + '<small>' + esc(it[2]) + '</small></b>' : '<span class="sk-none" data-qty="' + it[0] + '">未入力</span>') + '</div>' +
+      (df ? '<div class="sk-d' + (df.warn ? " warn" : "") + '">' + (df.warn ? '<span class="tag amber">注意</span>' : '') + '<span class="tnum">' + df.txt + '</span>' + (df.warn ? '<span>前回と大きく違います。数え直しと単位を確認してください。</span>' : '') + '</div>' : '') +
+      '</div>';
+  }).join("");
+  var h = '<div class="card sk-status" id="skStatus" data-status="' + st + '"><div class="pt-status-h"><div><div class="xs">' + esc(opsName(sid)) + '（' + esc(opsStore(sid).format) + '）</div><b class="pt-status-d">' + esc(stockDateFull(d)) + 'の棚卸し</b></div>' + stockChip(st, true) + '</div>' +
+    '<div class="sk-prog"><span>入力済み <b class="tnum" id="skFilled">' + filled + '</b> / ' + N + ' 品目</span><span class="sk-bar" aria-hidden="true"><i style="width:' + (N ? filled / N * 100 : 0).toFixed(1) + '%"></i></span>' +
+    (warnN ? '<span class="tag amber">前回比の注意 ' + warnN + '品目</span>' : '') +
+    (sh && (sh.submittedAt || sh.savedAt) ? '<span class="xs tnum">' + (done ? "提出 " : "最終保存 ") + esc(done ? (sh.submittedAt || "") : (sh.savedAt || "")) + '</span>' : '') + '</div>';
+  if(done) h += '<div class="sk-done"><b>提出済みです。</b>数量は変更できません。直す場合は、提出を取り消して入力中に戻してください。<div class="row" style="margin-top:8px"><button type="button" class="btn big" data-act="stockUnsubmit">提出を取り消して入力中に戻す</button></div></div>';
+  else h += '<p class="xs" style="margin:8px 0 0">入力した数量は、押すたびにこの端末へ自動で保存します。前回比が ' + Math.round(STOCK_DIFF * 100) + '%以上違う品目には注意を出します（基準は仮置き）。</p>';
+  h += '</div>';
+
+  h += '<div class="sk-wrap' + (done ? " done" : "") + '"><div class="card flush sk-list" id="skList"><div class="sk-list-h"><b>品目（' + N + '）</b><span class="xs">' + (done ? "提出済みの数量です" : "品目を押して選びます") + '</span></div>' + rows + '</div>';
+  if(!done){
+    var cur2 = sh ? sh.qty[sel[0]] : null, pv2 = stockPrevQty(d, sid, sel[0]);
+    var keys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", "0", ".", "bs"];
+    h += '<div class="sk-pad" id="skPad"><div class="sk-pad-h"><div class="sk-pad-n"><b id="skSelName">' + esc(sel[1]) + '</b><span class="xs tnum">' + sel[0] + '・前回 ' + stockFmt(pv2) + (pv2 != null ? esc(sel[2]) : '') + '</span></div>' +
+      '<div class="sk-disp" id="skDisp" aria-live="polite"><span class="tnum" id="skDispV">' + (cur2 != null && cur2 !== "" ? esc(cur2) : '<i>未入力</i>') + '</span><small>' + esc(sel[2]) + '</small></div></div>' +
+      '<div class="sk-keys" role="group" aria-label="テンキー">' + keys.map(function(k){ return '<button type="button" class="sk-key' + (k === "bs" ? " fn" : "") + '" data-act="stockKey" data-v="' + k + '"' + (k === "bs" ? ' aria-label="1文字消す"' : k === "." ? ' aria-label="小数点"' : '') + '>' + (k === "bs" ? "1字消す" : k) + '</button>'; }).join("") + '</div>' +
+      '<div class="sk-nav"><button type="button" class="btn big" data-act="stockKey" data-v="clr">クリア</button><button type="button" class="btn big" data-act="stockStep" data-v="-1">前の品目</button><button type="button" class="btn big primary" data-act="stockStep" data-v="1">次の品目</button></div>' +
+      '<div class="sk-act"><button type="button" class="btn big" data-act="stockSave">途中保存</button><button type="button" class="btn big primary" data-act="stockSubmit">提出する</button></div></div>';
+  }
+  h += '</div>';
+  return h;
+}
+function stockHq(){
+  var d = state.stockDate, pend = stockPendingList(d), h = '';
+  /* 未提出アラート */
+  h += '<div class="card ops-alert' + (pend.length ? " bad" : "") + '" id="skAlerts"><div class="card-h"><h2>未提出のアラート（' + esc(stockDateLabel(d)) + '）</h2>' + (pend.length ? '<span class="chip s2">未提出 ' + pend.length + '店</span>' : '<span class="chip n">未提出なし</span>') + '<span class="desc">未着手・入力中の店です。</span></div>';
+  if(!pend.length) h += '<div class="good-state"><div><b>' + esc(stockDateLabel(d)) + 'の棚卸しは、3店とも提出済みです。</b></div></div>';
+  else h += '<p class="xs" style="margin:0 0 10px">店長へのLINE通知は試作のため、文面の確認と「送信（デモ）」だけです（実際には送信しません）。</p><div class="line-list">' +
+    pend.map(function(st){ var s = stockStatus(d, st.id); return lineCard("stock", st.id, d, stockDateLabel(d) + "・" + STOCK_ST_LABEL[s], stockLineText(st.id, d), "stockLine"); }).join("") + '</div>';
+  h += '</div>';
+
+  /* 各店の入力状況 */
+  var doneStores = OPS_STORES.filter(function(st){ return stockStatus(d, st.id) === "done"; });
+  h += '<div class="card" id="skStatusTbl"><div class="card-h"><h2>各店の入力状況（' + esc(stockDateLabel(d)) + '）</h2><span class="desc">提出済みの店は、明細を見られます。</span></div>' +
+    '<div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">店</th><th class="l">状態</th><th>入力済み</th><th class="l">提出・保存</th><th class="l">明細</th></tr></thead><tbody>' +
+    OPS_STORES.map(function(st){
+      var s = stockStatus(d, st.id), sh = stockSheet(d, st.id), n = stockItems(st.id).length;
+      return '<tr data-store="' + st.id + '" data-status="' + s + '"><td class="l"><div class="store-cell"><b>' + esc(st.name) + '</b><span class="xs">' + esc(st.format) + '</span></div></td><td class="l">' + stockChip(s) + '</td><td>' + stockFilled(d, st.id) + ' / ' + n + '</td>' +
+        '<td class="l tnum">' + (s === "done" ? "提出 " + esc(sh.submittedAt || "") : s === "draft" ? "保存 " + esc(sh.savedAt || "—") : "—") + '</td>' +
+        '<td class="l">' + (s === "done" ? '<button type="button" class="btn sm" data-act="stockDetail" data-v="' + st.id + '">明細を見る</button>' : '<span class="xs">提出後に表示</span>') + '</td></tr>';
+    }).join("") + '</tbody></table></div></div>';
+
+  /* 提出済みの明細 */
+  var ds = state.stockDetail && doneStores.filter(function(s){ return s.id === state.stockDetail; })[0] ? state.stockDetail : (doneStores[0] ? doneStores[0].id : null);
+  h += '<div class="card" id="skDetail"><div class="card-h"><h2>提出済みの明細</h2>' + (ds ? '<span class="right"><select id="skDetailStore" aria-label="明細を見る店">' + optList(doneStores.map(function(s){ return [s.id, s.name]; }), ds) + '</select></span>' : '') + '</div>';
+  if(!ds) h += empty("", "提出済みの店がまだありません", "店長が「提出」すると、ここに明細が出ます。", true);
+  else {
+    var sh2 = stockSheet(d, ds), hasPrev = !!stockPrevDate(d);
+    h += '<div class="tbl-wrap"><table class="t compact"><thead><tr><th class="l">品目</th><th class="l">品目コード</th><th class="l">単位</th><th>前回' + (hasPrev ? "（" + stockDateLabel(stockPrevDate(d)) + "）" : "") + '</th><th>今回</th><th class="l">前回比</th></tr></thead><tbody>' +
+      stockItems(ds).map(function(it){
+        var cn = stockNum(sh2.qty[it[0]]), pv = stockPrevQty(d, ds, it[0]), df = stockDiff(cn, pv);
+        return '<tr><td class="l"><b>' + esc(it[1]) + '</b></td><td class="l tnum">' + it[0] + '</td><td class="l">' + esc(it[2]) + '</td><td>' + stockFmt(pv) + '</td><td>' + (cn == null ? '<span class="xs">未入力</span>' : '<b>' + stockFmt(cn) + '</b>') + '</td><td class="l' + (df && df.warn ? " c1" : "") + '">' + (df ? df.txt + (df.warn ? "（注意）" : "") : "—") + '</td></tr>';
+      }).join("") + '</tbody></table></div>';
+  }
+  h += '</div>';
+
+  /* インフォマート取込用CSV（モック） */
+  var csv = stockCsvText(d), lines = csv.split("\r\n").filter(function(x){ return x !== ""; });
+  h += '<div class="card" id="skCsv"><div class="card-h"><h2>インフォマート取込用CSV（モック）</h2><span class="tag amber">' + STOCK_CSV_NOTE + '</span></div>' +
+    '<p style="margin:0 0 10px">提出済みの店だけを出力します（' + esc(stockDateLabel(d)) + '：' + doneStores.length + '店・' + Math.max(0, lines.length - 3) + '行）。列は「棚卸日, 店舗コード, 品目コード, 品目名, 単位, 数量」。ファイルはこのブラウザの中で作るだけで、どこにも送信しません。Excelで開ける形式（UTF-8・BOM付き）です。</p>' +
+    '<div class="row"><button type="button" class="btn primary" data-act="stockCsv"' + (doneStores.length ? "" : " disabled") + '>取込用CSVを出力</button>' + (doneStores.length ? '' : '<span class="xs">提出済みの店がないため出力できません。</span>') + '</div>' +
+    '<pre class="csv-prev" id="skCsvPrev" aria-label="CSVの先頭部分">' + esc(lines.slice(0, 8).join("\n")) + (lines.length > 8 ? "\n…（以下 " + (lines.length - 8) + " 行）" : "") + '</pre></div>';
+  h += lineLogHtml("stock", function(t){ return stockDateLabel(t) + "の棚卸し未提出"; });
+  h += '<p class="xs">品目・数量はすべて架空のサンプルです。<button type="button" class="btn sm" data-act="stockReset">棚卸しのデータを最初のサンプルに戻す</button></p>';
+  return h;
+}
+
+/* ---------- CSV（取込用のモック） ---------- */
+function csvCell(v){ var s = String(v == null ? "" : v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function stockCsvText(d){
+  var L = ["# " + STOCK_CSV_NOTE, "# サンプル（架空データ）・提出済みの店のみ・未入力の品目は出力しません", "棚卸日,店舗コード,品目コード,品目名,単位,数量"];
+  OPS_STORES.forEach(function(st){
+    if(stockStatus(d, st.id) !== "done") return;
+    var sh = stockSheet(d, st.id);
+    stockItems(st.id).forEach(function(it){
+      var n = stockNum(sh.qty[it[0]]); if(n == null) return;
+      L.push([d, st.id, it[0], it[1], it[2], stockFmt(n)].map(csvCell).join(","));
+    });
+  });
+  return L.join("\r\n") + "\r\n";
+}
+function stockCsvDownload(){
+  var d = state.stockDate, txt = stockCsvText(d);
+  var blob = new Blob([String.fromCharCode(0xFEFF) + txt], { type: "text/csv;charset=utf-8" }), a = document.createElement("a"), url = URL.createObjectURL(blob);
+  a.href = url; a.download = "棚卸し_取込用_" + d + "_サンプル.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 2000);
+  toast("取込用CSVを出力しました（" + STOCK_CSV_NOTE + "）");
+}
+
+/* ---------- 操作 ---------- */
+function stockNormSel(){
+  var sh = stockSheet(state.stockDate, state.roleStore), c = state.stockSel;
+  if(sh && sh.status !== "done" && c && sh.qty[c] != null){ var v = stockNorm(sh.qty[c]); if(v === "") delete sh.qty[c]; else sh.qty[c] = v; }
+}
+function stockNormAll(sh, storeId){ stockItems(storeId).forEach(function(it){ if(sh.qty[it[0]] != null){ var v = stockNorm(sh.qty[it[0]]); if(v === "") delete sh.qty[it[0]]; else sh.qty[it[0]] = v; } }); }
+function stockKey(k){
+  var sid = state.roleStore, d = state.stockDate, code = state.stockSel;
+  if(!code || stockStatus(d, sid) === "done") return;
+  var sh = stockSheetEnsure(d, sid), cur = sh.qty[code] == null ? "" : String(sh.qty[code]);
+  if(k === "clr") cur = "";
+  else if(k === "bs") cur = cur.slice(0, -1);
+  else if(/^[0-9.]$/.test(k)){
+    if(state.stockFresh) cur = "";            /* 品目を選び直した直後は、入れ直し（上書き） */
+    if(k === "."){ if(cur.indexOf(".") >= 0) return; cur = (cur === "" ? "0" : cur) + "."; }
+    else if(cur.indexOf(".") >= 0){ if(cur.split(".")[1].length >= 2) return; cur += k; }
+    else if(cur === "0") cur = k;
+    else { if(cur.length >= 6) return; cur += k; }
+  }
+  else return;
+  state.stockFresh = false;
+  if(cur === "") delete sh.qty[code]; else sh.qty[code] = cur;
+  sh.status = "draft"; sh.savedAt = TODAY_ISO + " " + nowHm(); delete sh.sample;
+  stockPersist(); render(true);
+}
+function stockPick(code){
+  if(stockStatus(state.stockDate, state.roleStore) === "done") return;
+  stockNormSel(); state.stockSel = code; state.stockFresh = true; stockPersist(); render(true);
+}
+function stockStep(k){
+  var items = stockItems(state.roleStore), i = 0;
+  items.forEach(function(it, j){ if(it[0] === state.stockSel) i = j; });
+  i = Math.max(0, Math.min(items.length - 1, i + k));
+  stockPick(items[i][0]);
+  var row = document.querySelector('.sk-row[data-code="' + items[i][0] + '"]');
+  if(row && row.scrollIntoView){ var r = row.getBoundingClientRect(), pad = $("#skPad"), padTop = pad && window.innerWidth <= 760 ? pad.getBoundingClientRect().top : window.innerHeight; if(r.top < 70 || r.bottom > padTop - 4) row.scrollIntoView({ block: "center" }); }
+}
+function stockSaveDraft(){
+  var sid = state.roleStore, d = state.stockDate; if(stockStatus(d, sid) === "done") return;
+  var sh = stockSheetEnsure(d, sid); stockNormAll(sh, sid);
+  sh.status = "draft"; sh.savedAt = TODAY_ISO + " " + nowHm(); delete sh.sample;
+  stockPersist(); render(true); toast("途中保存しました（" + stockFilled(d, sid) + "/" + stockItems(sid).length + "品目）");
+}
+function stockSubmit(force){
+  var sid = state.roleStore, d = state.stockDate; if(stockStatus(d, sid) === "done") return;
+  var sh = stockSheetEnsure(d, sid); stockNormAll(sh, sid); stockPersist();
+  var miss = stockMissingItems(d, sid);
+  if(miss.length && !force){
+    var h = '<div id="modalBg"><div class="drawer-bg" data-act="modalClose"></div><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="skCfT" id="skConfirm">' +
+      '<div class="dlg-h"><h3 id="skCfT">未入力の品目が ' + miss.length + ' 件あります</h3></div>' +
+      '<div class="dlg-b"><p style="margin:0 0 8px">このまま提出すると、次の品目は「未入力」のまま本部に届きます。在庫がない品目は「0」を入れてください。</p><ul class="sk-miss">' + miss.map(function(it){ return '<li>' + esc(it[1]) + '<span class="xs tnum">' + it[0] + '</span></li>'; }).join("") + '</ul></div>' +
+      '<div class="dlg-f"><button type="button" class="btn big primary" data-act="modalClose">戻って入力する</button><button type="button" class="btn big" data-act="stockSubmitForce">未入力のまま提出する</button></div></div></div>';
+    closeModal(); document.body.insertAdjacentHTML("beforeend", h);
+    var b = $("#skConfirm .btn"); if(b) b.focus();
+    return;
+  }
+  sh.status = "done"; sh.submittedAt = TODAY_ISO + " " + nowHm(); delete sh.sample;
+  stockPersist(); closeModal(); render(true); toast(stockDateLabel(d) + "の棚卸しを提出しました");
+}
+function stockUnsubmit(){
+  var sh = stockSheet(state.stockDate, state.roleStore); if(!sh || sh.status !== "done") return;
+  sh.status = "draft"; sh.savedAt = TODAY_ISO + " " + nowHm(); delete sh.submittedAt; delete sh.sample;
+  state.stockSel = null; stockPersist(); render(true); toast("提出を取り消しました。入力中に戻しています");
+}
+
+/* ============================================================
+ * 小口購入・棚卸しの操作（40_events.js のクリック／変更／入力の委譲から呼ばれる）
+ * 処理したら true を返す。
+ * ============================================================ */
+function opsScrollTo(sel){ var el = $(sel); if(el && el.scrollIntoView) el.scrollIntoView({ block: "start" }); }
+function opsClick(act, v, t){
+  switch(act){
+    case "roleSet":
+      if(state.tab === "petty") ptSyncDraft(); else stockNormSel();
+      state.role = v === "hq" ? "hq" : "mgr"; state.lineFlash = null; saveRole(); closeModal(); render(true); return true;
+    case "goPetty": state.tab = "petty"; state.role = "hq"; state.navOpen = false; saveRole(); render(); return true;
+    case "goStock":
+      state.tab = "stock"; state.role = "hq"; state.navOpen = false; saveRole();
+      for(var i = STOCK_DATES.length - 1; i >= 0; i--) if(stockPendingList(STOCK_DATES[i][0]).length){ state.stockDate = STOCK_DATES[i][0]; break; }
+      render(); return true;
+
+    /* ----- 小口購入 ----- */
+    case "pettyAdd": pettyAdd(); return true;
+    case "pettyNone": var pn = v.split("|"); pettyNone(pn[0], pn[1]); return true;
+    case "pettyNoneUndo":
+      ptSyncDraft(); delete state.petty.none[v]; pettySave(); render(true); toast("「購入なし」を取り消しました（未登録に戻りました）"); return true;
+    case "pettyDel":
+      if(confirm("このレシートの登録を取り消します。よろしいですか？")){
+        ptSyncDraft();
+        state.petty.recs = state.petty.recs.filter(function(r){ return r.id !== v; });
+        if(state.ptDraft.editId === v) ptResetDraft(state.ptDraft.date);
+        pettySave(); render(true); toast("登録を取り消しました");
+      }
+      return true;
+    case "pettyEdit":
+      var er = state.petty.recs.filter(function(r){ return r.id === v; })[0];
+      if(er){ state.roleStore = er.store; saveRole(); state.ptDraft = { date: er.date, amount: String(er.amount), cat: er.cat, memo: er.memo || "", img: pettyImgOf(er), editId: er.id }; render(true); opsScrollTo("#ptFormCard"); }
+      return true;
+    case "pettyEditCancel": ptResetDraft(state.ptDraft.date); render(true); return true;
+    case "pettyImgClear":
+      state.ptDraft.img = ""; var pf = $("#ptFile"); if(pf) pf.value = ""; var pp = $("#ptPrev"); if(pp) pp.innerHTML = pettyPrevHtml(""); return true;
+    case "pettyPickDate": ptSyncDraft(); state.ptDraft.date = v; state.ptDraft.editId = null; render(true); opsScrollTo("#roleBar"); return true;
+    case "pettyZoom": pettyZoom(v); return true;
+    case "pettyLine": var pl = v.split("|"); lineSend("petty", pl[0], pl[1], pettyLineText(pl[0], pl[1])); render(true); toast(LINE_DEMO_MSG); return true;
+    case "pettyPeriod": state.ptPeriod = v; render(true); return true;
+    case "pettyReset":
+      if(confirm("小口購入のデータを最初のサンプルに戻します（この端末で登録した内容は消えます）。よろしいですか？")){ state.petty = pettySeed(); pettySave(); ptResetDraft(); render(true); toast("最初のサンプルに戻しました"); }
+      return true;
+    case "lineLogClear":
+      state.lineLog = state.lineLog.filter(function(x){ return x.kind !== v; }); state.lineFlash = null; store.set(KEY_LINE, state.lineLog); render(true); toast("送信履歴を消しました"); return true;
+
+    /* ----- 棚卸し ----- */
+    case "stockDate": stockNormSel(); state.stockDate = v; state.stockSel = null; state.lineFlash = null; stockPersist(); render(true); return true;
+    case "stockPick": stockPick(v); return true;
+    case "stockKey": stockKey(v); return true;
+    case "stockStep": stockStep(+v); return true;
+    case "stockSave": stockSaveDraft(); return true;
+    case "stockSubmit": stockSubmit(false); return true;
+    case "stockSubmitForce": stockSubmit(true); return true;
+    case "stockUnsubmit": stockUnsubmit(); return true;
+    case "stockDetail": state.stockDetail = v; render(true); opsScrollTo("#skDetail"); return true;
+    case "stockLine": var sl = v.split("|"); lineSend("stock", sl[0], sl[1], stockLineText(sl[0], sl[1])); render(true); toast(LINE_DEMO_MSG); return true;
+    case "stockCsv": stockCsvDownload(); return true;
+    case "stockReset":
+      if(confirm("棚卸しのデータを最初のサンプルに戻します（この端末で入力した内容は消えます）。よろしいですか？")){ state.stock = stockSeed(); state.stockSel = null; stockPersist(); render(true); toast("最初のサンプルに戻しました"); }
+      return true;
+  }
+  return false;
+}
+function opsChange(t){
+  switch(t.id){
+    case "roleStore": case "ptStore":
+      if(!opsStore(t.value)) return true;
+      if(state.tab === "petty") ptSyncDraft(); else stockNormSel();
+      state.roleStore = t.value; state.stockSel = null; saveRole(); stockPersist(); render(true); return true;
+    case "ptDate":
+      ptSyncDraft(); if(isIsoDate(t.value)) state.ptDraft.date = t.value; render(true); return true;
+    case "ptCat": state.ptDraft.cat = t.value; if(t.value) fieldErr("ptCat", ""); return true;
+    case "ptFile":
+      var f = t.files && t.files[0]; if(!f) return true;   /* 選ぶのをやめたときは、前の写真をそのまま残す */
+      pettyShrink(f, function(url, err){
+        state.ptDraft.img = err ? "" : url;
+        var p = $("#ptPrev"); if(p) p.innerHTML = pettyPrevHtml(state.ptDraft.img);
+        fieldErr("ptFile", err || "");
+      });
+      return true;
+    case "ptMonth": state.ptMonth = t.value; render(true); return true;
+    case "ptHqStore": state.ptHqStore = t.value; render(true); return true;
+    case "skDetailStore": state.stockDetail = t.value; render(true); return true;
+  }
+  return false;
+}
+function opsInput(t){
+  if(t.id === "ptAmount"){ state.ptDraft.amount = t.value; if(ptParseAmount(t.value) != null) fieldErr("ptAmount", ""); return true; }
+  if(t.id === "ptMemo"){ state.ptDraft.memo = t.value; return true; }
+  return false;
 }
 
 /* ---------- 課題と実行 ---------- */
@@ -2709,7 +3701,7 @@ document.addEventListener("change",function(e){
 });
 
 /* ---------- 描画 ---------- */
-var TABS=[["summary","全店のまとめ","summary"],["store","店ごとの詳細","store"],["forecast","売上予測","forecast"],["recon","予算と日報の突合","recon"],["issues","課題と実行","issues"],["report","週次レポート","report"],["data","データ取込","data"],["settings","設定・バックアップ","settings"],["help","指標の定義・決めること","help"]];
+var TABS=[["summary","全店のまとめ","summary"],["store","店ごとの詳細","store"],["forecast","売上予測","forecast"],["recon","予算と日報の突合","recon"],["issues","課題と実行","issues"],["report","週次レポート","report"],["petty","小口購入","petty"],["stock","棚卸し","stock"],["data","データ取込","data"],["settings","設定・バックアップ","settings"],["help","指標の定義・決めること","help"]];
 var SAMPLE='<span class="sample-pill" data-tip="画面の店名・数字はすべて架空のサンプルです。実在の売上・店舗の数字ではありません。">サンプル（架空データ）</span>';
 function dailyBadge(){ return '<span class="daily-pill" data-tip="POS売上・ジョブカン賃金・交通費（仮）・法定福利費（仮）を日次で自動反映する想定です">最終更新：'+K.md(TODAY)+' 日次更新</span>'; }
 function topbar(){
@@ -2723,6 +3715,8 @@ function topbar(){
   else if(t==="settings"){ title="設定・バックアップ"; sub='<span>判定の基準（仮置き）・実際の店名・保存</span>'; }
   else if(t==="issues"){ title="課題と実行"; sub='<span>店ごとの課題・担当（役職）・期限・状態</span>'; right='<button class="btn primary" data-act="issueNew">課題を追加</button>'; }
   else if(t==="report"){ title="週次レポート"; sub='<span>社長向けの1枚資料・A4で印刷できます</span>'; right='<select id="repWeek" aria-label="対象の週">'+optList(repWeeks(),state.repWeek)+'</select><button class="btn primary" data-act="print" data-tip="印刷画面で「PDFに保存」を選ぶとPDFになります。「ヘッダーとフッター」は外すときれいです。">印刷・PDF</button>'; }
+  else if(t==="petty"){ title="小口購入の登録"; sub='<span>レシート写真の登録・「購入なし」の報告（対象3店）</span>'; }
+  else if(t==="stock"){ title="棚卸しの入力"; sub='<span>月末の棚卸し数量の入力・提出（対象3店）</span>'; }
   else { title="指標の定義・決めること"; sub='<span>数字の意味・色の基準・これから決めること</span>'; }
   var nimp=impStore.log.length?'<span class="imp-pill" data-tip="CSVを取り込んだ数字が混ざっています（サンプルに戻すには「データ取込」の履歴から）">CSV取込 '+impStore.log.length+'件</span>':'';
   var mbtn='<button class="btn icon mob-menu-btn" data-act="toggleNav" aria-label="メニューを開く">'+ic("menu")+'</button>';
@@ -2730,22 +3724,23 @@ function topbar(){
 }
 function render(keepScroll){
   var y=window.scrollY;
-  var v=state.tab==="summary"?viewSummary():state.tab==="store"?viewStore():state.tab==="forecast"?viewForecast():state.tab==="issues"?viewIssues():state.tab==="report"?viewReport():state.tab==="recon"?viewRecon():state.tab==="data"?viewData():state.tab==="settings"?viewSettings():viewHelp();
-  var cntBad=K.all(curP()).cnt[2], od=state.issues.filter(isOver).length;
-  $("#nav").innerHTML='<div class="nav-label">メニュー</div>'+TABS.map(function(t){ var c=t[0]==="summary"&&cntBad? cntBad : t[0]==="issues"&&od? od : 0;
-    return '<button class="'+(state.tab===t[0]?"on":"")+'" data-act="tab" data-v="'+t[0]+'"'+(state.tab===t[0]?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+(c?'<span class="cnt" data-tip="'+(t[0]==="summary"?"悪化の店の数":"期限切れの課題の数")+'">'+c+'</span>':'')+'</button>'; }).join("");
+  var v=state.tab==="summary"?viewSummary():state.tab==="store"?viewStore():state.tab==="forecast"?viewForecast():state.tab==="issues"?viewIssues():state.tab==="report"?viewReport():state.tab==="recon"?viewRecon():state.tab==="petty"?viewPetty():state.tab==="stock"?viewStock():state.tab==="data"?viewData():state.tab==="settings"?viewSettings():viewHelp();
+  var cntBad=K.all(curP()).cnt[2], od=state.issues.filter(isOver).length, cPt=pettyMissingCount(), cSk=stockPendingCount();
+  var CNT={summary:[cntBad,"悪化の店の数"],issues:[od,"期限切れの課題の数"],petty:[cPt,"小口購入が未登録の店・日の数"],stock:[cSk,"棚卸しが未提出の店の数"]};
+  $("#nav").innerHTML='<div class="nav-label">メニュー</div>'+TABS.map(function(t){ var c=CNT[t[0]]? CNT[t[0]][0] : 0;
+    return '<button class="'+(state.tab===t[0]?"on":"")+'" data-act="tab" data-v="'+t[0]+'"'+(state.tab===t[0]?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+(c?'<span class="cnt" data-tip="'+CNT[t[0]][1]+'">'+c+'</span>':'')+'</button>'; }).join("");
   $("#topbar").innerHTML=topbar();
   var qn=$("#qnav");
   if(qn){
-    var Q=TABS.slice(0,6); /* サイドメニューと同じ名前（省略しない）。CSSで折り返して全項目を表示 */
-    qn.innerHTML=Q.map(function(x){ return '<button class="'+(state.tab===x[0]?"on":"")+'" data-act="tab" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join("");
+    var Q=TABS.slice(0,8); /* サイドメニューと同じ名前（省略しない）。8項目をCSSの格子（iPad 4列×2段・スマホ 2列×4段）に並べ、文字の折り返し・はみ出しを出さない */
+    qn.innerHTML=Q.map(function(x){ return '<button class="'+(state.tab===x[0]?"on":"")+'" data-act="tab" data-v="'+x[0]+'"'+(state.tab===x[0]?' aria-current="page"':'')+'>'+x[1]+'</button>'; }).join("");
   }
   document.body.classList.toggle("nav-open", !!state.navOpen);
   var view=$("#view");
   if(!keepScroll){ view.style.animation="none"; void view.offsetWidth; view.style.animation=""; }
   view.innerHTML=v;
   Chart.bind(view);
-  markScrollTables();
+  markScrollTables(); scheduleMarkScroll();
   if(keepScroll) window.scrollTo(0,y); else window.scrollTo(0,0);
 }
 function clampAnchor(){
@@ -2760,14 +3755,37 @@ function fieldErr(id,msg){
   var lb=f.closest("label"); if(lb) lb.classList.toggle("err",!!msg);
   if(msg) f.setAttribute("aria-invalid","true"); else f.removeAttribute("aria-invalid");
 }
-/* 横にはみ出している表の上に「右に続きがあります」を出す */
+/* 横にはみ出している表の上に「右に続きがあります」を出す。
+   実際に横へ動かせる表だけに出す：
+   ・表そのものの幅が枠より広いこと（固定列や、枠からはみ出した子要素だけで scrollWidth が増えた場合は数えない）
+   ・枠が表示されていること（非表示・幅0の枠は測らない）
+   ・実際に横スクロールできること（scrollLeft を動かして確かめる）
+   測るのは描画後・レイアウト確定後（scheduleMarkScroll）。印刷時は CSS で常に非表示。 */
+function tableOverflows(w){
+  if(!w || !w.isConnected || !w.getClientRects().length) return false;
+  var cw=w.clientWidth; if(cw<=0) return false;
+  if(w.scrollWidth<=cw+1) return false;
+  var t=w.querySelector("table"), tw=t? t.getBoundingClientRect().width : w.scrollWidth;
+  if(tw<=cw+1) return false;
+  var sl=w.scrollLeft, moved;
+  if(sl>0) return true;
+  w.scrollLeft=2; moved=w.scrollLeft>0; w.scrollLeft=sl;
+  return moved;
+}
 function markScrollTables(){
   var ws=document.querySelectorAll("#view .tbl-wrap");
   for(var i=0;i<ws.length;i++){
     var w=ws[i], h=w.previousElementSibling;
     if(!h||!h.classList.contains("tbl-hint")){ h=document.createElement("div"); h.className="tbl-hint noprint"; h.textContent="この表は横に動かせます（右に続きがあります）"; w.parentNode.insertBefore(h,w); }
-    h.classList.toggle("on", w.scrollWidth>w.clientWidth+1);
+    var on=tableOverflows(w);
+    if(h.classList.contains("on")!==on) h.classList.toggle("on", on);
   }
+}
+/* レイアウトが確定してから測り直す（描画直後・次の描画フレーム・文字の読み込み後） */
+var msRaf=0;
+function scheduleMarkScroll(){
+  if(msRaf||!window.requestAnimationFrame) return;
+  msRaf=requestAnimationFrame(function(){ requestAnimationFrame(function(){ msRaf=0; markScrollTables(); }); });
 }
 function recFromModal(){
   var title=$("#mTitle").value.trim(), due=$("#mDue").value;
@@ -2781,7 +3799,8 @@ function setStatus(id,s){ var ch=false; state.issues.forEach(function(x){ if(x.i
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-act]"); if(!t) return;
   var act=t.getAttribute("data-act"), v=t.getAttribute("data-v");
-  if(act==="tab"){ state.tab=v; state.navOpen=false; render(); }
+  if(opsClick(act,v,t)) return;
+  if(act==="tab"){ if(state.tab==="petty") ptSyncDraft(); state.lineFlash=null; state.tab=v; state.navOpen=false; closeModal(); render(); }
   else if(act==="tabIssues"){ state.tab="issues"; render(); }
   else if(act==="segPick"){ var inp=document.getElementById(t.getAttribute("data-for")); if(inp){ inp.value=v; Array.prototype.forEach.call(t.parentNode.children,function(b){ b.classList.toggle("on",b===t); b.setAttribute("aria-checked",b===t); }); } }
   else if(act==="yieldAll"){ state.yieldAll=!state.yieldAll; render(true); }
@@ -2835,6 +3854,7 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("change",function(e){
   var t=e.target, id=t.id;
+  if(opsChange(t)) return;
   var sets={pWeek:function(){state.anchors.week=+t.value;},pMonth:function(){state.anchors.month=+t.value;},rkMetric:function(){state.rankKey=t.value;},
     trMetric:function(){state.trendKey=t.value;},trStore:function(){state.trendStore=+t.value;},storeSel:function(){state.store=+t.value;},
     anomRange:function(){state.anomRange=+t.value;},anomOpen:function(){state.anomOpen=t.checked;},menuWeek:function(){state.menuWeek=+t.value;},
@@ -2857,6 +3877,7 @@ document.addEventListener("change",function(e){
 });
 document.addEventListener("input",function(e){
   var t=e.target;
+  if(opsInput(t)) return;
   if(t.id==="mDue"){ var f=$("#mDueF"); if(f) f.textContent=dueJp(t.value); }
   else if(t.id==="ifQ"){ state.issueF.q=t.value; var pos=t.selectionStart; render(true); var n=$("#ifQ"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }
   else if(t.id==="repComment"){ var all_=store.get(KEY_CMT,{}); all_[String(state.repWeek)]=t.value; store.set(KEY_CMT,all_); var p=$("#repCommentPrint"); if(p) p.textContent=t.value; }
@@ -2899,13 +3920,18 @@ document.addEventListener("mouseover",function(e){ var el=e.target.closest&&e.ta
 document.addEventListener("focusin",function(e){ if(e.target.hasAttribute&&e.target.hasAttribute("data-tip")) showTip(e.target); });
 document.addEventListener("focusout",hideTip);
 window.addEventListener("scroll",hideTip,{passive:true});
-var rsT=null; window.addEventListener("resize",function(){ clearTimeout(rsT); rsT=setTimeout(function(){ Chart.bind($("#view")); markScrollTables(); },150); });
+var rsT=null; window.addEventListener("resize",function(){ clearTimeout(rsT); rsT=setTimeout(function(){ Chart.bind($("#view")); markScrollTables(); scheduleMarkScroll(); },150); });
+/* 画面の幅・中身の大きさが変わったら測り直す（タブ切替・端末の回転・文字の読み込み後など） */
+if(window.ResizeObserver){ try{ new ResizeObserver(function(){ scheduleMarkScroll(); }).observe(document.getElementById("view")); }catch(x){} }
+window.addEventListener("load",scheduleMarkScroll);
+if(document.fonts&&document.fonts.ready&&document.fonts.ready.then){ document.fonts.ready.then(scheduleMarkScroll); }
 window.addEventListener("beforeprint",function(){ Chart.bind($("#view")); });
 document.addEventListener("DOMContentLoaded",function(){
   $("#sideFoot").innerHTML='<b class="ln">サンプル（架空データ）</b><span class="ln">店名・数字は</span><span class="ln">すべて架空です。</span><span class="ln tnum">データは '+K.mdw(LAST)+' まで</span><span class="ln">今日は '+K.mdw(TODAY)+' の想定</span><b class="ln">最終更新：'+K.md(TODAY)+' 日次更新</b>'+esc(C.specStatus).split("（").map(function(x,i){ return '<span class="ln">'+(i?"（":"")+x+'</span>'; }).join("");
   render();
 });
-window.__app={state:state,render:render,K:K,D:D};
+window.__app={state:state,render:render,K:K,D:D,
+  ops:{stores:OPS_STORES,pettyAgg:pettyAgg,pettyMissing:pettyMissing,pettyStatus:pettyStatus,stockStatus:stockStatus,stockPendingCount:stockPendingCount,stockCsvText:stockCsvText,markScrollTables:markScrollTables,tableOverflows:tableOverflows}};
 })();
 </script>
 </body>
